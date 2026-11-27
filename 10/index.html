@@ -470,7 +470,8 @@ a.n-stat:hover { background: var(--n-surface-2); }
   .n-panel { break-inside: avoid; }
 }
 </style>
-<style id="app-css">:root { --sp-land: #f3f1ec; --sp-line: #c9c4b8; }
+<style id="app-css">:root { --sp-land: #f3f1ec; --sp-line: #c9c4b8;
+  --sp-within: #1a7f37; --sp-near: #b26a00; --sp-over: #b42318; --sp-neutral: #7f8b96; }
 
 .sp-map { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
 .sp-map .state { fill: var(--sp-land); stroke: var(--n-text-3); stroke-width: 1.4; }
@@ -569,6 +570,48 @@ a.n-stat:hover { background: var(--n-surface-2); }
 .n-tag.tc { background: #fff1e0; color: #8a4b00; }
 .n-tag.tn { background: #fde8e8; color: #9b1c1c; }
 .n-table tr.sel td { background: var(--n-surface-2); }
+
+.sp-fit { margin: 2px 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--n-rule); }
+.n-panel h3.sp-fit-t { margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--n-ink); }
+.sp-fit-ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 12px 0 0; }
+.sp-fit-size { font-size: 14px; flex: 0 1 auto; max-width: 100%; }
+.sp-fit-size .n-select { min-width: 0; }
+.sp-fit-g { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px 32px; align-items: center; }
+.sp-fitdisc { display: block; width: 240px; max-width: 100%; height: auto; }
+.sp-fitdisc .bg { fill: #eef0f2; }
+.sp-fitdisc .fit rect { fill: var(--sp-neutral); }
+.sp-fitdisc .rim { fill: none; stroke: var(--n-text-2); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.sp-fitdisc .need { fill: var(--sp-within); stroke: #fff; stroke-width: 3px; paint-order: stroke; vector-effect: non-scaling-stroke; }
+.sp-fitdisc .ring { fill: none; stroke: var(--n-ink); stroke-width: 2px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.sp-fitdisc .sc rect { fill: var(--n-ink); }
+.sp-fitdisc .sc text { font-family: var(--n-font); font-size: 2.6px; font-weight: 600; fill: var(--n-ink); }
+.sp-fit-bars { min-width: 0; }
+.sp-fit-lb { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; font-size: 15px; line-height: 1.35; color: var(--n-ink); }
+.sp-fit-lb .w { min-width: 0; }
+.sp-fit-lb .q { white-space: nowrap; font-size: 15px; color: var(--n-text-2); }
+.sp-fit-lb .v { font-size: 26px; line-height: 1.1; font-weight: 700; color: var(--n-ink); }
+.sp-fit .n-stamp { height: 23px; padding: 0 7px; font-size: 14px; vertical-align: 1px; }
+.sp-fit-stack { position: relative; margin: 6px 0; }
+.sp-fit-tr { height: 30px; background: var(--n-plane); border-radius: 0 4px 4px 0; cursor: default; }
+.sp-fit-tr i { display: block; height: 100%; border-radius: 0 4px 4px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sp-fit-tr i.on { min-width: var(--lim-min, 3px); }
+.sp-fit-tr.land i { background: var(--sp-neutral); }
+.sp-fit-tr.bus i { background: var(--sp-within); }
+.sp-fit-tr:hover i { filter: brightness(.9); }
+.sp-fit-stack::before { content: ""; position: absolute; z-index: 1; top: -6px; bottom: -6px; left: max(var(--lim), var(--lim-min, 0px)); width: 2px; background: var(--n-ink); }
+.sp-fit-stack.nolim::before { display: none; }
+.sp-fit-lim { font-size: 14px; line-height: 1.3; font-weight: 650; color: var(--n-ink); padding: 5px 0 5px calc(max(var(--lim), var(--lim-min, 0px)) + 10px); }
+.sp-fit-stack.far .sp-fit-lim { text-align: right; padding: 5px calc(100% - var(--lim) + 8px) 5px 0; }
+.sp-fit-d { margin: 0; font-size: 16px; line-height: 1.35; color: var(--n-ink); }
+.sp-fit-d b { font-size: 20px; font-weight: 700; }
+.sp-fit-key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--n-text-2); }
+.sp-fit-key i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; margin-right: 6px; vertical-align: -2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sp-fit-key i.k-land { background: var(--sp-neutral); }
+.sp-fit-key i.k-need { background: var(--sp-within); }
+@media (max-width: 760px) { .sp-fit-g { grid-template-columns: minmax(0, 1fr); } .n-panel h3.sp-fit-t { font-size: 18px; } }
+.n-tip { font-size: 14px; }
+.sp-why { margin-top: 8px !important; }
+.sp-why b { color: var(--n-ink); font-weight: 650; }
 
 .sp-src td { vertical-align: top; font-size: 14px; }
 .sp-src td.wrap { white-space: normal; min-width: 260px; }
@@ -682,6 +725,9 @@ a.n-stat:hover { background: var(--n-surface-2); }
   .sp-pc-main > .sp-pc-key { grid-column: 1 / -1; font-size: 10px; line-height: 1.3; margin: 0 0 4px; }
   .sp-pcard { line-height: 1.3; }
   .sp-pc-foot { font-size: 9.5px; line-height: 1.3; }
+  .sp-long { display: inline !important; }
+  .sp-ab { text-decoration: none !important; }
+  body:has(.sp-pcard) .sp-sf { display: none !important; }
 }
 
 .sp-say { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
@@ -734,6 +780,33 @@ a.n-stat:hover { background: var(--n-surface-2); }
 .n-bars .nm { white-space: normal; overflow: visible; text-overflow: clip; }
 .n-note, .sp-src td { overflow-wrap: anywhere; }
 .sp-nb { white-space: nowrap; }
+
+.sp-fold { display: inline-block; vertical-align: top; margin: 6px 8px 0 0; }
+.sp-fold[open] { display: block; margin: 8px 0 0; }
+.sp-fold > summary { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--n-rule-strong); border-radius: 999px; background: #fff; color: var(--n-ink); font-size: 13.5px; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; user-select: none; }
+.sp-fold > summary::-webkit-details-marker { display: none; }
+.sp-fold > summary::before { content: "+"; width: 9px; font-weight: 700; text-align: center; }
+.sp-fold[open] > summary::before { content: "\2212"; }
+.sp-fold > summary:hover, .sp-fold > summary:focus-visible { border-color: var(--n-ink); }
+.sp-fold[open] > summary { margin-bottom: 6px; }
+.n-prov .sp-fold { margin: 0; }
+.n-filters > .sp-fold { margin: 0; align-self: center; }
+.n-filters > .sp-fold[open] { flex-basis: 100%; }
+.sp-long { display: none; }
+.sp-ab { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+.sp-switch { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 7px; border: 1px solid var(--n-rule-strong); border-radius: 999px; background: #fff; color: var(--n-ink); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.sp-switch::before { content: ""; flex: none; width: 28px; height: 16px; border-radius: 8px; background-color: var(--n-rule-strong); background-image: radial-gradient(circle at 8px 8px, #fff 5px, transparent 6px); }
+.sp-switch[aria-pressed="true"]::before { background-color: var(--n-real); background-image: radial-gradient(circle at 20px 8px, #fff 5px, transparent 6px); }
+.sp-switch:hover, .sp-switch:focus-visible { border-color: var(--n-ink); }
+.sp-sfbtn[aria-expanded="true"] { border-color: var(--n-ink); background: var(--n-plane); }
+.sp-sf { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--n-rule-strong); border-radius: 10px; background: var(--n-surface); }
+.sp-sf[hidden] { display: none; }
+.sp-sf > p { margin: 0; }
+.sp-sf > p + p { margin-top: 6px; }
+.sp-abbox { cursor: help; }
+a.sp-abbox { cursor: pointer; }
+.sp-under { margin: 0 0 8px; }
+@media print { .sp-switch, .sp-sfbtn { display: none; } }
 </style>
 </head>
 <body>
@@ -993,7 +1066,7 @@ const N = (() => {
     const y = window.scrollY, railY = root.querySelector('.n-rail') ? root.querySelector('.n-rail').scrollTop : 0;
     const crumbs = (s.crumbs || []).map((c, i, a) => (c[1] && i < a.length - 1 ? '<a href="' + esc(c[1][0] === '#' ? c[1] : href(c[1])) + '">' + esc(c[0]) + '</a>' : '<span>' + esc(c[0]) + '</span>') + (i < a.length - 1 ? icon('chevron-right', 13) : '')).join('');
     const pv = s.prov, provShort = pv && pv.short;
-    const prov = pv ? '<div class="n-prov ' + pv.kind + (provShort ? ' has-short' : '') + '">' + (pv.stamps ? pv.stamps.map(x => '<span class="n-stamp ' + x[0] + '">' + x[1] + '</span>').join('') :
+    const prov = pv ? '<div class="n-prov ' + pv.kind + (provShort ? ' has-short' : '') + '">' + (pv.stamps ? pv.stamps.map(x => '<span class="n-stamp ' + x[0] + '"' + (x[2] ? tipAttr(x[1], [].concat(x[2])) : '') + '>' + x[1] + '</span>').join('') :
       pv.kind === 'real' ? '<span class="n-stamp real">REAL</span>' : pv.kind === 'syn' ? '<span class="n-stamp syn">SYNTHETIC</span>' :
       '<span class="n-stamp real">REAL</span><span class="n-stamp syn">SYNTHETIC</span>') + (provShort ? '<span class="pv-l">' + pv.text + '</span><span class="pv-s">' + provShort + '</span>' : '<span>' + pv.text + '</span>') + '</div>' : '';
     const R = cfg.roles.find(r => r.id === role) || cfg.roles[0];
@@ -1212,7 +1285,7 @@ const N = (() => {
     table: table, sortClick: sortClick, register: register, ratioBar: ratioBar, bars: bars, segbar: segbar, legend: legend, spark: spark, columns: columns, scatter: scatter};
 })();
 </script>
-<script data-src="app/data.js">'use strict';
+<script data-src="app_calm_sample/data.js">'use strict';
 const $json = id => JSON.parse(document.getElementById(id).textContent);
 const DATA = $json('data-app'), BUILD = $json('build-info');
 const MAP = DATA.map, SUBS = DATA.subs, PROB = DATA.problem, MATCH = DATA.match, SUN = DATA.sun, MODEL = DATA.model || null;
@@ -1268,6 +1341,10 @@ const ROOM_NOTE = 'Room is shown rounded down to 0.1 MW.';
 const mw = x => x == null ? '–' : N.num(x) + '\u00a0MW';
 const STAMP = {real: ['real', 'REAL'], est: ['est', 'ESTIMATE'], syn: ['syn', 'ASSUMED'], synth: ['syn', 'SYNTHETIC']};
 const stamp = (k, tip) => '<span class="n-stamp ' + STAMP[k][0] + '"' + (tip ? N.tip(STAMP[k][1], [tip]) : '') + '>' + STAMP[k][1] + '</span>';
+const calmStamp = (k, rows) => SP_CALM && rows && rows.length ? '<span class="n-stamp ' + STAMP[k][0] + ' sp-calm-stamp"' + N.tip(STAMP[k][1], rows) + '>' + STAMP[k][1] + '</span>' : '';
+const stampMore = (k, tip, rows) => SP_CALM && rows && rows.length ? '<span class="n-stamp ' + STAMP[k][0] + ' sp-calm-tip"' + N.tip(STAMP[k][1], [tip].concat(rows)) + '>' + STAMP[k][1] + '</span>' : stamp(k, tip);
+const bandParts = (text, word) => String(text || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+  .split(/;\s*/).map(x => x.trim().replace(/\.$/, '')).filter(x => new RegExp('\\b' + word + '\\b').test(x));
 const OSM_CREDIT = '© OpenStreetMap contributors';
 const SHEET = 'TGREDCO, “Substation Wise RE Evacuation Details” (RE: renewable energy; file of 14 Nov 2026)';
 const SHEET_NOTE = 'The sheet calls its balance capacity “only tentative … subject to technical load flow studies”.';
@@ -1323,6 +1400,11 @@ const LAND_NOTICES = WC_NOTICE + ' ' + DEM_NOTICE;
 const LAND_NOTICES_LED = 'Land data from the European Space Agency (ESA), the German Aerospace Center (Deutsches Zentrum für Luft- und Raumfahrt, DLR) and the Copernicus programme, with the notices their licences ask for: ' + LAND_NOTICES;
 const TERMS_TEXT = 'Short forms used below: MW (megawatt); kV (kilovolt); PM-KUSUM-A (Component A of the Pradhan Mantri Kisan Urja Suraksha evam Utthan Mahabhiyan).';
 const TERMS_P = '<p class="n-note sp-terms">' + TERMS_TEXT + '</p>';
+let SP_CALM = true, SP_TERMS = [];
+const spView = ctx => { SP_TERMS = []; return (SP_CALM = !(ctx && ctx.query && ctx.query.all === '1')); };
+const spFold = (label, html) => SP_CALM ? '<details class="sp-fold"><summary>' + label + '</summary>' + html + '</details>' : html;
+const spTerms = html => { if (!SP_CALM || !html) return html; if (SP_TERMS.indexOf(html) >= 0) return spFold('Details', html); SP_TERMS.push(html); return '<!--sp-sf:' + (SP_TERMS.length - 1) + '-->'; };
+const spFind = (calmTitle, filedTitle) => SP_CALM ? '<span class="sp-find" data-filed="' + N.esc(filedTitle) + '">' + calmTitle + '</span>' : filedTitle;
 const NAMES_P = '<p class="n-note sp-names">The names are as the public list writes them: SS stands for substation, GIS SS and GISS for gas-insulated substation, SWS for switching station, KV (also written kV or kv) for kilovolt, KVSS (also written kVSS or kvss) for kilovolt substation and NTPC for the company formerly named National Thermal Power Corporation; the other short names are the public list’s own.</p>';
 const NAME_PARTS = [[['KVSS', 'kVSS', 'kvss'], 'kilovolt substation'], [['GISS'], 'gas-insulated substation'], [['GIS'], 'gas-insulated'], [['SWS'], 'switching station'], [['SS'], 'substation'], [['KV', 'kV', 'kv'], 'kilovolt'], [['NTPC'], 'the company formerly named National Thermal Power Corporation']];
 function nameKey(names, lead) {
@@ -1417,20 +1499,21 @@ function spellOutTexts(texts, prior) {
         const add = inside ? ' [' + long + ']' : ' (' + long + ')';
         t = t.slice(0, end) + add + t.slice(end);
         kept.forEach(r => { if (r[0] >= end) { r[0] += add.length; r[1] += add.length; } });
-        kept.push([end, end + add.length]);
+        kept.push([end, end + add.length, end - at, m[0].length, long]);
         done.add(k);
         break;
       }
       f.re.lastIndex = 0;
     });
     out[i] = t;
+    (out.marks = out.marks || [])[i] = kept.map(r => ({term: [r[0] - r[2], r[0] - r[2] + r[3]], add: [r[0], r[1]], long: r[4]}));
     before += t + ' ';
   }
   out.done = done; out.text = before;
   return out;
 }
 </script>
-<script data-src="app/map.js">'use strict';
+<script data-src="app_calm_sample/map.js">'use strict';
 function stateMap(o) {
   o = o || {};
   const vb = MAP.viewBox, k = (o.px || 640) / vb[2], r = Math.max(4.5, 5.5 / k), sw = 1.4 / k;
@@ -1466,7 +1549,9 @@ function tierKey() {
     item('tc', 'town point (approximate)', n('c')) + '<span class="sp-tk nf"><span>location not found <b class="n-num">' + n('none') + '</b></span></span></div>';
 }
 </script>
-<script data-src="app/screens/about.js">'use strict';
+<script data-src="app_calm_sample/screens/about.js">'use strict';
+
+const f2z = v => { const t = N.f2(v); return /^-0\.0+$/.test(t) ? t.slice(1) : t; };
 
 function profileChart(series, o) {
   o = o || {};
@@ -1491,13 +1576,14 @@ function profileChart(series, o) {
     const h = ist(i);
     if (h < h0 || h > h1) continue;
     s += '<rect class="hit" x="' + (X(h - 0.5)).toFixed(1) + '" y="' + T + '" width="' + (X(h + 0.5) - X(h - 0.5)).toFixed(1) + '" height="' + (H - T - B) + '"' +
-      N.tip(String(Math.floor(h - 0.5)).padStart(2, '0') + ':30–' + String(Math.floor(h + 0.5)).padStart(2, '0') + ':30 IST', series.map(se => [se.name, N.f2(se.values[i]) + ' MW per MW'])) + '/>';
+      N.tip(String(Math.floor(h - 0.5)).padStart(2, '0') + ':30–' + String(Math.floor(h + 0.5)).padStart(2, '0') + ':30 IST', series.map(se => [se.name, f2z(se.values[i]) + ' MW per MW'])) + '/>';
   }
   s += '<text class="ax" x="' + L + '" y="' + (T - 9) + '">MW per MW of plant</text>';
   return s + '</svg>';
 }
 
 function dataScreen(ctx) {
+  spView(ctx);
   const M = MATCH, H = M.tier_b_holdout, hv = H['name and voltage hidden'], vk = H['voltage hidden, name kept'];
   const FB = MATCH.fallback ? MATCH.fallback['name and voltage hidden'] : null, pf = hv['place found: km from the true yard (n, median, p90, max)'], band = hv['all picks: km from the true yard, by band'];
   const YC = DATA.yield_check, y25 = YC.years['2025'], y24 = YC.years['2024'];
@@ -1521,36 +1607,49 @@ function dataScreen(ctx) {
     ...(HAVE_ZOOM ? [['33/11 kV substations, and the EHV substation above each (33/11 kV zoom)', 'Our team\'s synthetic network of the circle, version ' + (ZOOM_V2 ? '2' : '1') + ': substation points from OpenStreetMap (REAL), their voltage taken as 33/11 kV; the link to the EHV substation above, the power transformers and any synthetic substation are ours. ' + NET_LABEL, ['real', 'syn']],
       ['Section loads at midday (33/11 kV zoom)', 'Our team\'s synthetic DTRs of the circle, each one\'s lowest daytime load added up by section; their customers, load and net-metered services come from TGSPDCL\'s real data', 'synth']] : [])
   ];
-  const p1 = '<section class="n-panel"><div class="hd"><h2>Where each figure comes from</h2></div><div class="bd flush">' +
-    N.table({cls: 'sp-src', sortable: false, rows: src, cols: [{key: 'f', label: 'Figure', cell: r => N.esc(r[0])},
-      {key: 's', label: 'Source', wrap: true, cell: r => N.esc(r[1]) + (r[3] ? ' <span class="nx">' + N.esc(r[3]) + '</span>' : '')},
+  const LIC_TAIL = /(?:(\.)\s+(© [^.]*|Open Government License, India)|,\s+(CC BY 4\.0\.))$/;
+  const srcSplit = t => { const m = SP_CALM ? LIC_TAIL.exec(t) : null; return m ? [t.slice(0, m.index) + (m[1] || ''), m[2] || m[3]] : [t, '']; };
+  const srcNotes = SP_CALM ? src.map(r => { const tail = srcSplit(r[1])[1]; return (r[3] ? '<span class="nx">' + N.esc(r[3]) + '</span>' : '') + (r[3] && tail ? ' ' : '') + (tail ? N.esc(tail) : ''); }).filter(Boolean) : [];
+  const srcTable = N.table({cls: 'sp-src', sortable: false, rows: src, cols: [{key: 'f', label: 'Figure', cell: r => N.esc(r[0])},
+      {key: 's', label: 'Source', wrap: true, cell: r => SP_CALM ? N.esc(srcSplit(r[1])[0]) : N.esc(r[1]) + (r[3] ? ' <span class="nx">' + N.esc(r[3]) + '</span>' : '')},
       {key: 'st', label: 'Stamp', cell: r => [].concat(r[2]).map(k => stamp(k)).join(' ')}]}) +
-    '<p class="n-note sp-pad">REAL: published by its owner. ESTIMATE: our calculation on real data. ASSUMED: our choice, listed on the Assumptions screen.' + (HAVE_ZOOM ? ' SYNTHETIC, a kind of ASSUMED: our team\'s stand-in for records that are not public, here the 33/11 kV zoom\'s distribution transformers; never REAL or ESTIMATE.' : '') + ' Public data only; nothing here came from a request to anyone.</p></div></section>';
+    '<p class="n-note sp-pad">REAL: published by its owner. ESTIMATE: our calculation on real data. ASSUMED: our choice, listed on the Assumptions screen.' + (HAVE_ZOOM ? ' SYNTHETIC, a kind of ASSUMED: our team\'s stand-in for records that are not public, here the 33/11 kV zoom\'s distribution transformers; never REAL or ESTIMATE.' : '') + ' Public data only; nothing here came from a request to anyone.</p>';
+  const figsOf = (k, word) => src.filter(r => [].concat(r[2]).indexOf(k) >= 0 || new RegExp('\\b' + word + '\\b').test(r[0] + ' ' + r[1])).map(r => r[0]);
+  const p1 = '<section class="n-panel"><div class="hd"><h2>Where each figure comes from</h2>' +
+    calmStamp('est', figsOf('est', 'ESTIMATE')) + calmStamp('syn', figsOf('syn', 'ASSUMED')) + calmStamp('synth', figsOf('synth', 'SYNTHETIC')) + '</div>' +
+    (SP_CALM ? '<div class="bd">' + spFold('Every source', srcTable) : '<div class="bd flush">' + srcTable) + '</div></section>';
+  const p1notes = srcNotes.map((x, i) => '<p class="n-note" style="margin-top:' + (i ? 6 : 12) + 'px">' + x + '</p>').join('');
 
   const steps = [['TGREDCO file', nSub + ' EHV substations, room per bus'], ['Locate', nLoc + ' placed on the map, ' + (nSub - nLoc) + ' not found'], ['Sunshine and land', 'sunshine of the point\'s 1° cell; land within 5 km of it (ASSUMED radius)'],
     ['Checks', 'bus, room, land: viable or not'], ['Score', 'planner\'s weights over the factors'], ['Ranking and cards', 'every factor in its own units']];
   const p2 = '<section class="n-panel"><div class="hd"><h2>How the pieces fit</h2>' + stamp('real', 'Counts from the TGREDCO file') + stamp('est', 'Our match, and our test of the site model') + '</div><div class="bd"><ol class="sp-flow">' +
     steps.map((st, i) => '<li><b>' + N.esc(st[0]) + '</b><span>' + N.esc(st[1]) + '</span></li>').join('') + '</ol>' +
-    '<p class="n-note">The site model is a learned model, tested against simple rules: it learns from the substations where developers have already connected renewable plants, and is tested on circles it never saw. ' + (MODEL ? N.esc(modelTestShort('Test 4 below')) + ' ' + N.esc(MODEL_CAVEAT) + ' ' + N.esc(modelOutText()) : 'It is not in this build yet; if it does no better than simpler rules on those circles, it is shown as tried, did not beat the rule, and stays out of the score. ') + 'The checks, the score and the portfolio planner are rules and arithmetic the planner can read; nothing in them is learned from data.</p></div></section>';
+    spFold('How this was worked out', '<p class="n-note">The site model is a learned model, tested against simple rules: it learns from the substations where developers have already connected renewable plants, and is tested on circles it never saw. ' + (MODEL ? N.esc(modelTestShort('Test 4 below')) + ' ' + N.esc(MODEL_CAVEAT) + ' ' + N.esc(modelOutText()) : 'It is not in this build yet; if it does no better than simpler rules on those circles, it is shown as tried, did not beat the rule, and stays out of the score. ') + 'The checks, the score and the portfolio planner are rules and arithmetic the planner can read; nothing in them is learned from data.</p>') + '</div></section>';
 
   const bands = [['within 0.5 km', band['0 to 0.5']], ['0.5 to 2 km', band['0.5 to 2']], ['2 to 5 km', band['2 to 5']], ['over 5 km', band['over 5']]];
   const nPicks = bands.reduce((a, b) => a + b[1], 0);
+  const t1a = 'The file has no coordinates. For the ' + M.by_tier.a + ' substations whose OpenStreetMap yard carries their name and voltage, we hid the yard\'s name and voltage tag and let the near-town rule pick again.',
+    t1b = 'Distance from its pick to the true yard, in the ' + nPicks + ' tests where it picked a yard:',
+    t1bars = N.bars(bands.map((b, i) => ({name: b[0], value: b[1], text: b[1] + ' of ' + nPicks, color: i === 0 ? 'var(--n-seq-4)' : 'var(--n-seq-2)'})), {max: nPicks}),
+    t1lim = 'These yards are bigger and better mapped than the rest, so the figures are likely on the kind side. Every card says how its substation was located.';
+  const t1more = (FB ?'The rule found no yard and fell back to the town point in ' + FB.n + ' of ' + FB.tests + ' tests; in those, the town point lay a median ' + N.f2(FB.median) + ' km from the true yard, and more than ' + N.f2(FB.p90) + ' km in one case in ten. In ' + FB.no_place + ' tests no place of that name was found. Over all ' + pf[0] + ' tests in which a place was found, the place point alone lay a median ' + N.f2(pf[1]) + ' km from the true yard' + (FB.final_median != null ? '; the rule\'s final point (the yard it picked, or the town point where it fell back) lay a median ' + N.f2(FB.final_median) + ' km from it' : '') + '. '
+      : 'The rule found no yard and fell back to the town point in ' + hv['town point'] + ' cases; over the ' + pf[0] + ' tests in which a place was found, the place point lay a median ' + N.f2(pf[1]) + ' km from the true yard. ') + 'With the name kept and only the voltage hidden, a same-name yard was the true yard in ' + vk['high: hits of picks'] + '.';
   const p3 = '<section class="n-panel c-6"><div class="hd"><h2>Test 1 · Locating a substation without its name</h2>' + stamp('est', 'Our test, on the OpenStreetMap yards (REAL) whose name and voltage match the TGREDCO file') + '</div><div class="bd">' +
-    '<p class="n-note">The file has no coordinates. For the ' + M.by_tier.a + ' substations whose OpenStreetMap yard carries their name and voltage, we hid the yard\'s name and voltage tag and let the near-town rule pick again. Distance from its pick to the true yard, in the ' + nPicks + ' tests where it picked a yard:</p>' +
-    N.bars(bands.map((b, i) => ({name: b[0], value: b[1], text: b[1] + ' of ' + nPicks, color: i === 0 ? 'var(--n-seq-4)' : 'var(--n-seq-2)'})), {max: nPicks}) +
-    '<p class="n-note" style="margin-top:8px">' + (FB ? 'The rule found no yard and fell back to the town point in ' + FB.n + ' of ' + FB.tests + ' tests; in those, the town point lay a median ' + N.f2(FB.median) + ' km from the true yard, and more than ' + N.f2(FB.p90) + ' km in one case in ten. In ' + FB.no_place + ' tests no place of that name was found. Over all ' + pf[0] + ' tests in which a place was found, the place point alone lay a median ' + N.f2(pf[1]) + ' km from the true yard' + (FB.final_median != null ? '; the rule\'s final point (the yard it picked, or the town point where it fell back) lay a median ' + N.f2(FB.final_median) + ' km from it' : '') + '. '
-      : 'The rule found no yard and fell back to the town point in ' + hv['town point'] + ' cases; over the ' + pf[0] + ' tests in which a place was found, the place point lay a median ' + N.f2(pf[1]) + ' km from the true yard. ') + 'With the name kept and only the voltage hidden, a same-name yard was the true yard in ' + vk['high: hits of picks'] + '. ' +
-    'These yards are bigger and better mapped than the rest, so the figures are likely on the kind side. Every card says how its substation was located.</p></div></section>';
+    (SP_CALM ? '<p class="n-note">' + t1b + '</p>' + t1bars + '<p class="n-note" style="margin-top:8px">' + t1lim + '</p>' + spFold('How this was worked out', '<p class="n-note">' + t1a + '</p><p class="n-note" style="margin-top:8px">' + t1more + '</p>')
+      : '<p class="n-note">' + t1a + ' ' + t1b + '</p>' + t1bars + '<p class="n-note" style="margin-top:8px">' + t1more + ' ' + t1lim + '</p>') + '</div></section>';
 
   const profSeries = [{name: 'measured', values: y25.hourly_profile_real_utc, color: 'var(--n-ink)', label: {h: 9, dx: -6, dy: -8}},
       {name: 'our model', values: y25.hourly_profile_model_utc, color: 'var(--n-seq-4)', dash: true, label: {h: 10, dx: 8, dy: 16, anchor: 'start'}}];
   const profLabel = 'Average day of 2025, MW per MW of plant: measured at NTPC Ramagundam against our model';
   const prof = N.legend([{label: 'measured, NTPC Ramagundam', color: 'var(--n-ink)', line: true}, {label: 'our model', color: 'var(--n-seq-4)', line: true}]) +
     profileChart(profSeries, {label: profLabel}) + profileChart(profSeries, {label: profLabel, narrow: true});
+  const T2USE = 'We do not scale our figures up to it: every MWh on a card sits beside this test, and the ranking uses only the differences between sites.',
+    T2INTRO = '<p class="n-note">The average day of 2025 at NTPC\'s floating plant at Ramagundam, hour by hour, against our model on NASA POWER\'s sunshine for the town of Ramagundam.</p>';
   const p4 = '<section class="n-panel c-6"><div class="hd"><h2>Test 2 · Our energy figure against a real plant</h2>' + stamp('real', 'Measured: NTPC Ramagundam floating solar, 15-minute output (SRPC)') + stamp('est', 'Our model: NASA POWER sunshine through pvlib PVWatts') + '</div><div class="bd">' +
-    '<p class="n-note">The average day of 2025 at NTPC\'s floating plant at Ramagundam, hour by hour, against our model on NASA POWER\'s sunshine for the town of Ramagundam.</p>' + prof +
+    (SP_CALM ? '' : T2INTRO) + prof +
     '<p class="n-note">Same shape, peak in the same hour; the model is lower: ' + y25.daily_all_days.model_mean_mwh_per_mw_day + ' against ' + y25.daily_all_days.real_mean_mwh_per_mw_day + ' MWh per MW a day measured in 2025, and ' + y24.daily_all_days.model_mean_mwh_per_mw_day + ' against ' + y24.daily_all_days.real_mean_mwh_per_mw_day + ' in 2024. ' +
-    'A floating plant runs cooler than one on land, and its size in DC is not published, so some of the gap is the plant. We do not scale our figures up to it: every MWh on a card sits beside this test, and the ranking uses only the differences between sites.</p></div></section>';
+    'A floating plant runs cooler than one on land, and its size in DC is not published, so some of the gap is the plant.' +
+    (SP_CALM ? '</p>' + spFold('How this was worked out', T2INTRO + '<p class="n-note">' + T2USE + '</p>') : ' ' + T2USE + '</p>') + '</div></section>';
 
   const lim = ['Whether an 11 kV feeder can take a plant is a separate check on the distribution company\'s feeder data.',
     'Room on the grid is the TGREDCO file\'s tentative figure; load-flow studies decide.',
@@ -1563,31 +1662,40 @@ function dataScreen(ctx) {
     'Five pairs of sheet entries share an OpenStreetMap yard; each keeps the bus balance the sheet gives it (ASSUMED separate buses). Land and sunshine are counted once for the pair.',
     (nSub - nLoc) + ' substations were not found on OpenStreetMap; they are listed on The problem screen and kept in every count.'];
   const PC = DATA.plan_check || null;
+  const t3a = PC ? 'The Portfolio screen places plants by going down the ranking, each substation taking plants while they fit its limits. For one plant size those limits nest (a substation inside its map point, a point inside one district' + (PC.points ? ': ' + (PC.points_in_one_district ? 'true of all ' + PC.points + ' points' : 'NOT true of every point') : '') + '), so this order should give the highest total score.' : '';
+  const t3b = PC ? 'We solved the same problem exactly, as an integer program, for every preset target, limit per substation and limit per district: <b>' + PC.cases + ' cases</b>.' : '';
+  const t3stats = PC ? '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Same total score</div><div class="v n-num">' + PC.agree + '</div><div class="s">of ' + PC.cases + '; largest gap ' + (PC.max_score_gap === 0 ? '0' : N.esc(PC.max_score_gap.toExponential(1))) + '</div></div>' +
+    '<div class="n-stat"><div class="l">Same substations</div><div class="v n-num">' + PC.same_plants + '</div><div class="s">of ' + PC.cases + '; ' + (PC.same_plants === PC.cases ? 'the same substations in every case' : 'in the other ' + (PC.cases - PC.same_plants) + ', ' + (PC.differ_by_ties_only === PC.cases - PC.same_plants ? 'the two differ only among substations of equal score' : PC.differ_by_ties_only + ' differ only among substations of equal score')) + '</div></div></div>' : '';
+  const t3runA = PC ? 'Run ' + N.esc(PC.built) + ' with the default weights (×1 each), ' + (PC.land_in_build ? '' : 'without land' + (PC.land_entries ? ' (results for ' + PC.land_entries + ' of ' + PC.located_entries + ' located substations; land enters only when all are in)' : '') + ', ') + (PC.model_in_build ? '' : 'without the site model, ') + 'on Python ' + N.esc(PC.env.python) + ' and SciPy ' + N.esc(PC.env.scipy) + '.' : '', t3runB = 'Our check script repeats the screen\'s score and order, then solves for the most plants that fit and the highest total score with them.';
   const p3b = PC ? '<section class="n-panel"><div class="hd"><h2>Test 3 · Our plan against an integer program</h2>' + stamp('est', 'Run on this build\'s data, default weights') + '</div><div class="bd">' +
-    '<p>The Portfolio screen places plants by going down the ranking, each substation taking plants while they fit its limits. For one plant size those limits nest (a substation inside its map point, a point inside one district' + (PC.points ? ': ' + (PC.points_in_one_district ? 'true of all ' + PC.points + ' points' : 'NOT true of every point') : '') + '), so this order should give the highest total score. ' +
-    'We solved the same problem as an integer program (HiGHS) for every preset target, limit per substation and limit per district: <b>' + PC.cases + ' cases</b>.</p>' +
-    '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Same total score</div><div class="v n-num">' + PC.agree + '</div><div class="s">of ' + PC.cases + '; largest gap ' + (PC.max_score_gap === 0 ? '0' : N.esc(PC.max_score_gap.toExponential(1))) + '</div></div>' +
-    '<div class="n-stat"><div class="l">Same substations</div><div class="v n-num">' + PC.same_plants + '</div><div class="s">of ' + PC.cases + '; ' + (PC.same_plants === PC.cases ? 'the same substations in every case' : 'in the other ' + (PC.cases - PC.same_plants) + ', ' + (PC.differ_by_ties_only === PC.cases - PC.same_plants ? 'the two differ only among substations of equal score' : PC.differ_by_ties_only + ' differ only among substations of equal score')) + '</div></div></div>' +
-    '<p class="n-note">Run ' + N.esc(PC.built) + ' with the default weights (×1 each), ' + (PC.land_in_build ? '' : 'without land' + (PC.land_entries ? ' (results for ' + PC.land_entries + ' of ' + PC.located_entries + ' located substations; land enters only when all are in)' : '') + ', ') + (PC.model_in_build ? '' : 'without the site model, ') + 'on Python ' + N.esc(PC.env.python) + ' and SciPy ' + N.esc(PC.env.scipy) + ', with ' + (/HiGHS/.test(PC.env.solver) ? 'the HiGHS solver' : N.esc(PC.env.solver)) + '. Our check script repeats the screen\'s score and order, then solves for the most plants that fit and the highest total score with them.</p></div></section>' : '';
+    (SP_CALM ? '<p>' + t3b + '</p>' + t3stats + '<p class="n-note">' + t3runA + '</p>' + spFold('How this was worked out', '<p>' + t3a + '</p><p class="n-note">' + t3runB + '</p>')
+      : '<p>' + t3a + ' ' + t3b + '</p>' + t3stats + '<p class="n-note">' + t3runA + ' ' + t3runB + '</p>') + '</div></section>' : '';
   const T = MODEL_TEST, OS = MODEL && MODEL.osm_solar_within_10km;
   const T4NAME = {'logistic': 'the site model (logistic regression, the default)', 'boosted trees': 'boosted trees (a check)', 'sunshine alone (MWh per MW)': 'sunshine alone', 'land that could be suitable alone': 'land that could be suitable alone', 'transformer size alone (MVA)': 'transformer size alone'};
   const learned = MODEL && MODEL.logistic_weights_per_sd ? MODEL.logistic_weights_per_sd.slice(0, 4).map(w => N.esc(featName(w.name)) + ': ' + (w.weight > 0 ? 'more likely' : 'less likely')).join('; ') : '';
-  const p3c = T && T.m ? '<section class="n-panel"><div class="hd"><h2>Test 4 · The site model on circles it never saw</h2>' + stamp('est', 'Our test: the label from the TGREDCO file (REAL), the features from our land and sunshine figures (ESTIMATE)') + '</div><div class="bd">' +
-    '<p class="n-note">The site model learns which places look like the ' + T.m.positives + ' of ' + T.m.n + ' located places where the TGREDCO file shows renewable plants already connected. Each of the ' + Object.keys(MODEL.circles).length + ' transmission circles was held out in turn; a model trained on the others ranked its places. How many of the ' + T.m.positives + ' places with plants came in the top quarter of that ranking (' + T.m.top_quarter_size + ' places):</p>' +
-    N.bars([T.m, T.gbt, T.sun, T.land, T.ptr].filter(Boolean).map(x => ({name: T4NAME[x.model] || x.model, value: x.positives_in_top_quarter, text: x.positives_in_top_quarter + ' of ' + x.positives, color: x === T.m ? 'var(--n-seq-4)' : 'var(--n-seq-2)'})), {max: T.m.positives}) +
-    '<p class="n-note" style="margin-top:8px">' + N.esc(modelTestText()) + ' The test, and the rule that the model enters the score only if it beats both simple rules, were written down before the run: logistic regression the default, boosted trees only a check.' + (sunFixLine() ? ' Correction: ' + sunFixLine() : '') +
-    (OS ? ' A cross-check from OpenStreetMap: ' + N.esc(OS.with_injection) + ' places with plants have mapped solar within 10 km, against ' + N.esc(OS.without_injection) + ' without.' : '') + ' ' + N.esc(MODEL_CAVEAT) + (MODEL_STATE !== 'in' ? ' ' + N.esc(modelOutText().trim()) : '') + '</p>' +
-    (learned ? '<p class="n-note" style="margin-top:6px">What it learned, strongest first; a higher value makes a place with plants more or less likely: ' + learned + '.</p>' : '') + '</div></section>' : '';
-  const p5 = '<section class="n-panel"><div class="hd"><h2>What this does not cover</h2>' + stamp('est', 'Our counts on the same data') + '</div><div class="bd"><ul class="sp-lim">' + lim.map(t => '<li>' + N.esc(t) + '</li>').join('') + '</ul></div></section>';
+  const t4a = T && T.m ? 'The site model learns which places look like the ' + T.m.positives + ' of ' + T.m.n + ' located places where the TGREDCO file shows renewable plants already connected. Each of the ' + Object.keys(MODEL.circles).length + ' transmission circles was held out in turn; a model trained on the others ranked its places.' : '';
+  const t4b = T && T.m ? 'Of the ' + T.m.positives + ' places with plants, the number that came in the top quarter of that ranking (' + T.m.top_quarter_size + ' places):' : '';
+  const t4bars = T && T.m ? N.bars([T.m, T.gbt, T.sun, T.land, T.ptr].filter(Boolean).map(x => ({name: T4NAME[x.model] || x.model, value: x.positives_in_top_quarter, text: x.positives_in_top_quarter + ' of ' + x.positives, color: x === T.m ? 'var(--n-seq-4)' : 'var(--n-seq-2)'})), {max: T.m.positives}) : '';
+  const t4res = N.esc(modelTestText()), t4lim = N.esc(MODEL_CAVEAT) + (MODEL_STATE !== 'in' ? ' ' + N.esc(modelOutText().trim()) : '');
+  const t4more = 'The test, and the rule that the model enters the score only if it beats both simple rules, were written down before the run: logistic regression the default, boosted trees only a check.' + (sunFixLine() ? ' Correction: ' + sunFixLine() : '') +
+    (OS ? ' A cross-check from OpenStreetMap: ' + N.esc(OS.with_injection) + ' places with plants have mapped solar within 10 km, against ' + N.esc(OS.without_injection) + ' without (the 10 km radius is our choice, ASSUMED).' : '');
+  const t4learned = learned ? '<p class="n-note" style="margin-top:6px">What it learned, strongest first; a higher value makes a place with plants more or less likely: ' + learned + '.</p>' : '';
+  const p3c = T && T.m ? '<section class="n-panel"><div class="hd"><h2>Test 4 · The site model on circles it never saw</h2>' + stamp('est', 'Our test: the label from the TGREDCO file (REAL), the features from our land and sunshine figures (ESTIMATE)') +
+    calmStamp('syn', OS ? ['A cross-check from OpenStreetMap: the 10 km radius is our choice'] : null) + '</div><div class="bd">' +
+    (SP_CALM ? '<p class="n-note">' + t4b + '</p>' + t4bars + '<p class="n-note" style="margin-top:8px">' + t4res + ' ' + t4lim + '</p>' + spFold('How this was worked out', '<p class="n-note">' + t4a + '</p><p class="n-note" style="margin-top:8px">' + t4more + '</p>' + t4learned)
+      : '<p class="n-note">' + t4a + ' ' + t4b + '</p>' + t4bars + '<p class="n-note" style="margin-top:8px">' + t4res + ' ' + t4more + ' ' + t4lim + '</p>' + t4learned) + '</div></section>' : '';
+  const limItem = t => { const m = SP_CALM ? /^(.+?\.)\s+(?=[A-Z0-9])/.exec(t) : null; return m ? N.esc(m[1]) + spFold('Details', '<span>' + N.esc(t.slice(m[0].length)) + '</span>') : N.esc(t); };
+  const p5 = '<section class="n-panel"><div class="hd"><h2>What this does not cover</h2>' + stamp('est', 'Our counts on the same data') + '</div><div class="bd"><ul class="sp-lim">' + lim.map(t => '<li>' + limItem(t) + '</li>').join('') + '</ul></div></section>';
 
   const env = YC.env;
   const p6 = '<p class="n-note" style="margin-top:12px">' + N.esc(dataWrittenText()) + '. Energy model: Python ' + N.esc(env.python) + ', pvlib ' + N.esc(env.pvlib) + ', NumPy ' + N.esc(env.numpy) + ', pandas ' + N.esc(env.pandas) + '. Icons: ' + N.esc(BUILD.icons) + '. Font: ' + N.esc(BUILD.font) + '. Map ' + N.esc(OSM_CREDIT) + '.</p>';
-  return {title: 'Data and method', sub: 'Every source, how the pieces fit, and the tests',
+  return {title: 'Data and method', sub: 'Every source, how the pieces fit, and the tests', calm: true,
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['est', 'ESTIMATE'], ['syn', 'ASSUMED']].concat(HAVE_ZOOM ? [['syn', 'SYNTHETIC']] : []), text: 'Public sources only; each figure carries its stamp, and our own choices are marked ASSUMED' + (HAVE_ZOOM ? ', our team\'s stand-in data SYNTHETIC.' : '.'), short: 'Public sources only'},
-    body: '<div class="n-grid stretch">' + p1 + p2 + p3 + p4 + p3b + p3c + p5 + '</div>' + p6};
+    body: '<div class="n-grid stretch">' + p1 + p2 + p3 + p4 + p3b + p3c + p5 + '</div>' + p1notes + p6};
 }
 
 function assumptionsScreen(ctx) {
+  spView(ctx);
   const A = SUN.assumed;
   const rows = [
     ['Land within reach of a substation', '5 km radius', 'The PM-KUSUM-A rule (plants “preferably within 5km radius” of their 33/11 kV substation; expression of interest of 22 Jan 2025, “Key Points for registration”), reused for EHV substations', 'Card, ranking, portfolio, site cards' + (HAVE_MODEL ? ', site model' : '')],
@@ -1623,12 +1731,13 @@ function assumptionsScreen(ctx) {
   const t = '<section class="n-panel"><div class="hd"><h2>Every assumption, and where it is used</h2>' + stamp('syn', 'Our choices') + '</div><div class="bd flush">' +
     N.table({cls: 'sp-src', sortable: false, rows: rows, cols: [{key: 'w', label: 'What', cell: r => N.esc(r[0])}, {key: 'v', label: 'Value', wrap: true, cell: r => N.esc(r[1])},
       {key: 'y', label: 'Why', wrap: true, cell: r => N.esc(r[2])}, {key: 'u', label: 'Used in', cell: r => N.esc(r[3])}]}) + '</div></section>';
-  return {title: 'Assumptions', sub: 'Our choices, each with its reason and where it is used',
+  return {title: 'Assumptions', sub: 'Our choices, each with its reason and where it is used', calm: true,
     prov: {kind: 'syn', stamps: [['syn', 'ASSUMED']], text: 'Our choices, each with its reason; a few rest on published figures used as rules (TGREDCO\'s four acres per MW [megawatt] and voltage bands, PVWatts\' defaults).', short: 'Our choices'},
     body: '<div class="n-grid">' + t + '</div>'};
 }
 
 function liveScreen(ctx) {
+  spView(ctx);
   const items = [
     ['Substation coordinates', 'TGTRANSCO\'s own register of EHV substations', 'replaces our name match and its approximate points'],
     ['Notified 33/11 kV substations and their available capacity', 'the distribution companies\' list (Annexure-II of the KUSUM-A expression of interest)', typeof zoomScreen === 'function' ? 'fills the Ibrahimpatnam zoom\'s column “Notified capacity”, “not public” today, for each 33/11 kV substation, and adds that layer across the state' : 'adds the 33/11 kV layer below each EHV substation, which this build models only through the EHV substation\'s 33 kV bus'],
@@ -1645,12 +1754,12 @@ function liveScreen(ctx) {
     ['One file that opens in a browser, with no server and no internet connection needed; it can run inside the department\'s network.',
       'Rebuilt from the sources whenever TGREDCO publishes a new file: the same scripts, run again.',
       'No personal data: substations, land cover, sunshine and billing totals by area only.'].map(t => '<li>' + N.esc(t) + '</li>').join('') + '</ul></div></section>';
-  return {title: 'How it goes live', sub: 'What the department adds, and what each addition replaces',
+  return {title: 'How it goes live', sub: 'What the department adds, and what each addition replaces', calm: true,
     prov: {kind: 'plan', stamps: [], text: 'A plan, not figures: nothing on this screen is stamped.', short: 'A plan, not figures'},
     body: '<div class="n-grid">' + p1 + p2 + '</div>'};
 }
 </script>
-<script data-src="app/screens/cards.js">'use strict';
+<script data-src="app_calm_sample/screens/cards.js">'use strict';
 
 const smallAt33 = plant => plant.bus === '33' && plant.mw <= 2;
 function yieldTestCard() {
@@ -1742,6 +1851,7 @@ function printCard(s, r, A, plant, k, rankFoot) {
 
 const CARDS_PER_PAGE = 25;
 function cardsScreen(ctx) {
+  spView(ctx);
   const q = ctx.query, plant = plantOf(q), W = weightsOf(q), A = assess(plant, W), byS = new Map(A.rows.map(r => [r.s, r]));
   let list, what, planText = '';
   if (q.ids) {
@@ -1777,18 +1887,19 @@ function cardsScreen(ctx) {
     (page > 1 ? '<a class="lk" href="' + pageHref(page - 1) + '">Previous ' + CARDS_PER_PAGE + '</a>' : '') + '<span>Page ' + page + ' of ' + pages + '</span>' +
     (page < pages ? '<a class="lk" href="' + pageHref(page + 1) + '">Next ' + Math.min(CARDS_PER_PAGE, list.length - from - CARDS_PER_PAGE) + '</a>' : '') + '</nav>';
   const nn = shown.flatMap(x => shownNames(x[0])), nk = nameKey(nn, nn.length > shown.length ? 'In the names on this screen, as the public list writes them, ' : '');
-  const top = '<div class="sp-noprint sp-pc-top"><p>' + (shown.length ? TERMS_TEXT + (nk ? ' ' + N.esc(nk) : '') + ' ' : '') + count + ': ' + what + '. ' +
+  const terms = shown.length ? TERMS_TEXT + (nk ? ' ' + N.esc(nk) : '') : '';
+  const top = '<div class="sp-noprint sp-pc-top">' + (SP_CALM && terms ? spTerms('<p class="n-note sp-terms">' + terms + '</p>') + '<p>' : '<p>' + (terms ? terms + ' ' : '')) + count + ': ' + what + '. ' +
     (!list.length ? '' : pages > 1 ? 'Each card prints on its own A4 page; print this page' + (page < pages ? ', then the next.' : '; it is the last.') : one ? 'It prints on one A4 page.' : 'Each prints on its own A4 page.') +
     '</p>' +
     (list.length ? '<button type="button" class="n-btn" data-act="print">' + N.icon('printer', 15) + (one ? 'Print the card' : pages > 1 ? 'Print these ' + shown.length : 'Print the cards') + '</button>' : '') +
     '<a class="lk" href="' + back + '">' + (one ? 'Back to the card' : q.ids ? 'Back to the ranking' : 'Back to the portfolio') + '</a></div>' + pager;
-  return {title: 'Site cards', sub: 'One page per substation, to print for the circle engineers',
+  return {title: 'Site cards', sub: 'One page per substation, to print for the circle engineers', calm: true,
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['est', 'ESTIMATE'], ['syn', 'ASSUMED']], text: 'Grid REAL (TGREDCO, tentative); land, energy and load ESTIMATE; the plan\'s limits and weights ASSUMED.', short: 'Grid REAL · land, energy, load ESTIMATE'},
     body: top + shown.map(([s, k]) => printCard(s, byS.get(s), A, plant, k, rankFoot)).join('') + pager,
     on: {print: () => window.print()}};
 }
 </script>
-<script data-src="app/screens/portfolio.js">'use strict';
+<script data-src="app_calm_sample/screens/portfolio.js">'use strict';
 const PLAN_TARGETS = {p1: [25, 50, 100, 200, 500], p20: [5, 10, 25, 50], p50: [2, 5, 10, 20], p100: [1, 2, 5, 10], p200: [1, 2, 3, 5]};
 const PLAN_DEFAULT = {p1: 100, p20: 10, p50: 5, p100: 2, p200: 1};
 const PLAN_CAPS = [1, 2, 5, 10, 0];
@@ -1907,6 +2018,7 @@ function planMap(cnt, plant, px, q) {
 }
 
 function portfolioScreen(ctx) {
+  spView(ctx);
   const q = ctx.query, plant = plantOf(q), W = weightsOf(q), A = assess(plant, W);
   const targets = PLAN_TARGETS[plant.id], n = targets.indexOf(+q.plants) >= 0 ? +q.plants : PLAN_DEFAULT[plant.id];
   const cap = q.cap != null && q.cap !== '' && PLAN_CAPS.indexOf(+q.cap) >= 0 ? +q.cap : PLAN_CAP_DEFAULT[plant.id];
@@ -1921,7 +2033,7 @@ function portfolioScreen(ctx) {
   const unit = plant.mw === 1 ? '1 MW' : plant.mw + ' MW', capText = (cap ? 'at most ' + cap + ' per substation' : 'no limit per substation beyond room' + (HAVE_LAND ? ' and land' : '')) + (dcap ? ' and at most ' + dcap + ' per district' : '');
 
   const sel = (act, label, opts) => '<label class="n-field">' + label + '<select class="n-select" data-act="' + act + '">' + opts + '</select></label>';
-  const ctl = TERMS_P + '<div class="n-filters">' +
+  const ctl = spTerms(TERMS_P) + '<div class="n-filters">' +
     sel('size', 'Plant', PLANTS.map(p => '<option value="' + p.id + '"' + (p === plant ? ' selected' : '') + '>' + N.esc(p.opt || p.label) + '</option>').join('')) +
     sel('plants', 'Target', targets.map(t => '<option value="' + t + '"' + (t === n ? ' selected' : '') + '>' + t + (t === 1 ? ' plant' : ' plants') + ' (' + N.num(t * plant.mw) + ' MW)</option>').join('')) +
     sel('cap', 'Most per substation', PLAN_CAPS.map(c => '<option value="' + c + '"' + (c === cap ? ' selected' : '') + '>' + (c ? c + (c === 1 ? ' plant' : ' plants') : HAVE_LAND ? 'room and land only' : 'room only') + '</option>').join('')) +
@@ -1947,18 +2059,25 @@ function portfolioScreen(ctx) {
     const pl = x => N.num(x) + (x === 1 ? ' plant' : ' plants');
     const dot = LOC_DOT[locKind(s)], where = dot ? ' Where: ' + dot + ' ' + locStamp(s) + '; its land is counted around that point.' : '';
     const noCrop = byLand == null ? '' : s.land.suit_nocrop >= s.land.suit - 1e-9 ? ', none of it cropland' : ', ' + N.num(byNoCrop) + ' of them without cropland (cropland only for plants on stilts)';
-    return '<h3 style="margin-top:14px">One worked site</h3><p class="n-note"><a href="' + N.href('plan/site/' + s.id, Object.assign({size: plant.id}, weightQuery(q))) + '">' + N.esc(s.name) + '</a>, rank ' + w0.rank + '.' + where +
+    return spFold('How this was worked out', '<h3 style="margin-top:14px">One worked site</h3><p class="n-note"><a href="' + N.href('plan/site/' + s.id, Object.assign({size: plant.id}, weightQuery(q))) + '">' + N.esc(s.name) + '</a>, rank ' + w0.rank + '.' + where +
       ' Room on its ' + plant.bus + ' kV bus ' + roomMW(w0.room) + ' (REAL, tentative; rounded down to 0.1 MW), so room for ' + pl(byRoom) + (cap ? '; at most ' + pl(cap) + ' per substation (your setting)' : '') +
       (byLand != null ? '; land that could be suitable within 5 km for ' + pl(byLand) + noCrop + (s.point_with ? ', shared with the entries drawn at the same point' : '') : '') +
       (dcap ? '; at most ' + pl(dcap) + ' in ' + N.esc(s.district || 'its') + ' district' : '') + '. Our plan places ' + pl(k) + ' there: ' + N.num(k * plant.mw) + ' MW on about ' + N.num(k * plant.mw * ACRES_PER_MW) + ' acres at four acres per MW, giving an estimated ' +
       N.num(k * plant.mw * Math.round(w0.sun || 0)) + ' MWh a year (' + N.num(k * plant.mw) + ' MW × ' + N.num(Math.round(w0.sun || 0)) + ' MWh per MW, ESTIMATE). In the ' + FCFS_DRAWS + ' draws of first come, first served it got a median of ' + (Number.isInteger(mk) ? pl(mk) : d1(mk) + ' plants') +
-      ' (lowest ' + N.num(ks[0]) + ', highest ' + N.num(ks[ks.length - 1]) + ').</p>';
+      ' (lowest ' + N.num(ks[0]) + ', highest ' + N.num(ks[ks.length - 1]) + ').</p>');
   })();
+  const RADIUS_REUSED = 'PM-KUSUM-A\'s radius for 33/11 kV substations, reused',
+    SUN_SRC = '2025 sunshine from POWER [Prediction Of Worldwide Energy Resources] of NASA [the United States’ National Aeronautics and Space Administration], through pvlib PVWatts';
+  const wLoc = w0 ? LOC_STAMP[locKind(w0.s)] : null, atEHV = plant.bus === '33' && plant.mw <= 2;
   const p1 = '<section class="n-panel"><div class="hd"><h2>Our plan: ' + fP.plants + ' ' + (fP.plants === 1 ? 'plant' : 'plants') + ' of ' + unit + ' at ' + fP.subs + ' ' + (fP.subs === 1 ? 'substation' : 'substations') + '</h2>' +
-    stamp('syn', 'Plants in score order with your weights, within each substation\'s room, land and the most per substation you set') +
+    stampMore('syn', 'Plants in score order with your weights, within each substation\'s room, land and the most per substation you set',
+      [upFirst(capText), 'Land that could be suitable within 5 km of its point: ' + RADIUS_REUSED].concat(atEHV ? ['The 2025 round ran first come, first served over those substations\' capacity: here it is simulated at the EHV level']
+        .concat(typeof zoomScreen === 'function' ? ['The 33/11 kV zoom shows a stand-in for that layer in one division: OpenStreetMap points with an assumed voltage, and links that are ours'] : []) : [])) +
+    calmStamp('est', ['Estimated energy uses each substation\'s MWh per MW: ' + SUN_SRC, 'Daytime load is not one of these limits: across the state we have it only per distribution circle, estimated from monthly billing']
+      .concat(wLoc && wLoc[0] === 'est' ? ['One worked site: ' + wLoc[1]] : [])) +
     (typeof cardsScreen === 'function' ? '<span class="n-sp"></span><a class="lk" href="' + N.href('plan/cards', Object.assign({size: plant.id, plants: n, cap: cap, dcap: dcap || ''}, ...FACTORS.map(f => ({['w_' + f.id]: q['w_' + f.id] || ''})))) + '">' + N.icon('printer', 15) + ' Site cards to print</a>' : '') + '</div><div class="bd">' + short +
     '<div class="sp-plangrid"><div class="sp-planmap">' + planMap(plan, plant, 480, q) + '<p class="n-note">Each circle is a substation in the plan, larger for more plants; the small dots are the others. Map ' + N.esc(OSM_CREDIT) + '.</p></div>' +
-    '<div>' + NAMES_P + N.table({cols: cols, rows: rows, limit: shown, step: 25, sortable: false}) + worked + '</div></div></div></section>';
+    '<div>' + spTerms(NAMES_P) + N.table({cols: cols, rows: rows, limit: shown, step: 25, sortable: false}) + worked + '</div></div></div></section>';
 
   const show = (row, v) => v == null ? '–' : N.num(row.round ? Math.round(v) : v);
   const fcCell = row => { const v = fc.map(f => f[row.k]); if (v.some(x => x == null)) return '–'; const s = v.slice().sort((a, b) => a - b); return '<b class="n-num">' + show(row, median(v)) + '</b><div class="n-note">' + show(row, s[0]) + '–' + show(row, s[s.length - 1]) + '</div>'; };
@@ -1970,9 +2089,10 @@ function portfolioScreen(ctx) {
   ];
   const cmp = N.table({cols: cmpCols, rows: PLAN_ROWS.filter(row => !row.need || row.need()), sortable: false, cls: 'sp-cmp'});
   const marks = k => [{label: 'our plan', v: fP[k]}, {label: 'sunshine alone', v: fS[k]}];
+  const cropOn = HAVE_LAND && fP.crop != null && fS.crop != null && fc.every(f => f.crop != null), stiltsP = '<p class="n-note">' + N.esc(STILTS) + '</p>';
   const strips = '<h3>Estimated energy, MWh a year</h3>' + N.responsive(n => stripChart(fc.map(f => f.mwh), marks('mwh'), v => N.num(Math.round(v)), 'Estimated energy a year: first come, first served draws against our plan and sunshine alone', n)) +
-    (HAVE_LAND ? (fP.crop != null && fS.crop != null && fc.every(f => f.crop != null)
-      ? '<h3>Plants that would take cropland (stilts only)</h3>' + N.responsive(n => stripChart(fc.map(f => f.crop), marks('crop'), v => N.num(v), 'Plants that would take cropland, stilts only: first come, first served draws against our plan and sunshine alone', n)) + '<p class="n-note">' + N.esc(STILTS) + '</p>'
+    (HAVE_LAND ? (cropOn
+      ? '<h3>Plants that would take cropland (stilts only)</h3>' + N.responsive(n => stripChart(fc.map(f => f.crop), marks('crop'), v => N.num(v), 'Plants that would take cropland, stilts only: first come, first served draws against our plan and sunshine alone', n)) + (SP_CALM ? '' : stiltsP)
       : '<p class="n-note">Plants that would take cropland: shown once every substation these portfolios use has its land figures.</p>') : '') +
     '<p class="n-note">Each dot is one draw of first come, first served.</p>';
   const fcMed = median(fc.map(f => f.mwh)), rP = Math.round(fP.mwh), rS = Math.round(fS.mwh), rM = Math.round(fcMed), giveUp = rS - rP;
@@ -1987,10 +2107,14 @@ function portfolioScreen(ctx) {
     (rP > rM ? ' Against the median of first come, first served (' + N.num(rM) + ') it gives <b class="n-num">' + N.num(rP - rM) + ' MWh a year</b> more' + (rP > fcHi ? ', more than every one of the ' + FCFS_DRAWS + ' draws' : '') + '.'
       : rP < rM ? ' Against the median of first come, first served (' + N.num(rM) + ') it gives <b class="n-num">' + N.num(rM - rP) + ' MWh a year</b> less' + (rP < fcLo ? ', less than every one of the ' + FCFS_DRAWS + ' draws' : '') + '.'
       : ' It gives the same as the median of first come, first served (' + N.num(rM) + ').') + '</p>';
-  const modelNote = HAVE_MODEL ? '<p class="n-note">' + (W.model > 0 ? 'Our plan scores by the site model too, so it places more plants where the model scores high: the row of places like those developers chose shows that the plan follows the model, not that those places are better. ' : '') + 'The site model: ' + N.esc([MODEL_CAVEAT_LC, modelTestShort('Data and method, test 4')].filter(Boolean).join(' ')) + '</p>' : '';
-  const p2 = '<section class="n-panel"><div class="hd"><h2>Our plan against first come, first served</h2>' + stamp('syn', 'Simulated: there is no public list of applications') + '</div><div class="bd">' + gives + '<div class="sp-cmpgrid"><div>' + cmp + modelNote + '</div><div>' + strips + '</div></div>' +
-    '<p class="n-note">First come, first served is the 2025 round\'s rule: applicants were chosen by the second of filing, at each notified substation, with a reverse auction where a substation was oversubscribed (expression of interest of 22 Jan 2025, “Selection Procedure”). There is no public list of applications, so each draw files applications at viable substations picked at random and takes them in filing order, each accepted while the same limits allow, until the target is met or no substation can take another plant; the draws leave the auction out, and an application at a substation already at a limit is refused (ASSUMED; seeds 1 to ' + FCFS_DRAWS + '). ' +
-    'Sunshine alone takes the substations with the most estimated MWh per MW first, within the same limits.</p></div></section>';
+  const circ = W.model > 0 ? 'Our plan scores by the site model too, so it places more plants where the model scores high: the row of places like those developers chose shows that the plan follows the model, not that those places are better.' : '';
+  const mTest = 'The site model: ' + N.esc([MODEL_CAVEAT_LC, modelTestShort('Data and method, test 4')].filter(Boolean).join(' '));
+  const modelNote = HAVE_MODEL ? '<p class="n-note">' + (circ ? circ + ' ' : '') + mTest + '</p>' : '';
+  const modelCalm = HAVE_MODEL && circ ? '<p class="n-note">' + circ + '</p>' : '';
+  const p2fold = html => SP_CALM ? spFold('How this was worked out', (HAVE_MODEL ? '<p class="n-note">' + mTest + '</p>' : '') + html + (cropOn ? stiltsP : '')) : html;
+  const p2 ='<section class="n-panel"><div class="hd"><h2>Our plan against first come, first served</h2>' + stamp('syn', 'Simulated: there is no public list of applications') + '</div><div class="bd">' + gives + '<div class="sp-cmpgrid"><div>' + cmp + (SP_CALM ? modelCalm : modelNote) + '</div><div>' + strips + '</div></div>' +
+    p2fold('<p class="n-note">First come, first served is the 2025 round\'s rule: applicants were chosen by the second of filing, at each notified substation, with a reverse auction where a substation was oversubscribed (expression of interest of 22 Jan 2025, “Selection Procedure”). There is no public list of applications, so each draw files applications at viable substations picked at random and takes them in filing order, each accepted while the same limits allow, until the target is met or no substation can take another plant; the draws leave the auction out, and an application at a substation already at a limit is refused (ASSUMED; seeds 1 to ' + FCFS_DRAWS + '). ' +
+    'Sunshine alone takes the substations with the most estimated MWh per MW first, within the same limits.</p>') + '</div></section>';
 
   const models = plant.bus === '33' && plant.mw <= 2
     ? 'What this models: the plants sit in an EHV substation\'s supply area, with its 33 kV bus balance as the limit they share. In the scheme, each plant of 500 kW to 2 MW connects by an 11 kV line to a 33/11 kV substation within 5 km, from the distribution companies\' list (Annexure-II, not found on public pages)' + (typeof zoomScreen === 'function' ? '; the 33/11 kV zoom shows a stand-in for that layer in one division (OpenStreetMap points with an assumed voltage, and links that are ours: ASSUMED)' : '') + '. The 2025 round ran first come, first served over those substations\' capacity (expression of interest, “Selection Procedure”); here it is simulated at the EHV level (ASSUMED).'
@@ -2000,13 +2124,14 @@ function portfolioScreen(ctx) {
     ' measured in 2025, and ' + yd('2024').model_mean_mwh_per_mw_day + ' against ' + yd('2024').real_mean_mwh_per_mw_day + ' in 2024, so the absolute figures are probably low; all three columns use the same figure for each substation.' : '';
   const loadText = 'Daytime load is not one of these limits: across the state we have it only per distribution circle, estimated from monthly billing (ESTIMATE), so it is context on each substation\'s card' +
     (typeof zoomScreen === 'function' ? ', and the 33/11 kV zoom shows loads for one division from our team\'s synthetic distribution transformers (SYNTHETIC)' : '') + '. Whether a 33/11 kV substation\'s midday load can take a plant is for the distribution company to check. ';
-  const foot = '<p class="n-note" style="margin-top:12px">' + ROOM_NOTE + ' Our plan takes plants in the order of the score, with the weights above (the same as on the Ranking), and each substation takes plants while they fit: room on its ' + plant.bus + ' kV bus (REAL, tentative), ' + capText + ' (ASSUMED), and land that could be suitable within 5 km of its point (PM-KUSUM-A\'s radius for 33/11 kV substations, reused: ASSUMED) at four acres per MW (cropland only for plants on stilts), shared by the substations drawn at one point. ' + loadText +
-    (HAVE_LAND ? '' : LAND_NOTE + 'So land limits nothing here. ') + 'The plan is an optimisation (exact for one plant size' + (DATA.plan_check ? '; checked against an integer program, HiGHS, on ' + DATA.plan_check.cases + ' presets: the same total score in ' + DATA.plan_check.agree + ', Data and method, test 3' : '') + '). ' +
-    'Estimated energy uses each substation\'s MWh per MW (ESTIMATE: 2025 sunshine from POWER [Prediction Of Worldwide Energy Resources] of NASA [the United States’ National Aeronautics and Space Administration], through pvlib PVWatts).' + yTest + ' The figures are raw and side by side; none is a forecast.</p>' +
-    (HAVE_LAND ? '<p class="n-note sp-notice">' + N.esc(LAND_NOTICES_LED) + '</p>' : '');
-  return {title: 'Portfolio', sub: 'A target for a next round, placed by the score, against first come, first served',
+  const footP = '<p class="n-note" style="margin-top:12px">' + ROOM_NOTE + ' Our plan takes plants in the order of the score, with the weights above (the same as on the Ranking), and each substation takes plants while they fit: room on its ' + plant.bus + ' kV bus (REAL, tentative), ' + capText + ' (ASSUMED), and land that could be suitable within 5 km of its point (' + RADIUS_REUSED + ': ASSUMED) at four acres per MW (cropland only for plants on stilts), shared by the substations drawn at one point. ' + loadText +
+    (HAVE_LAND ? '' : LAND_NOTE + 'So land limits nothing here. ') + 'The plan is an optimisation (exact for one plant size' + (DATA.plan_check ? '; checked against an exact integer program on ' + DATA.plan_check.cases + ' presets: the same total score in ' + DATA.plan_check.agree + ', Data and method, test 3' : '') + '). ' +
+    'Estimated energy uses each substation\'s MWh per MW (ESTIMATE: ' + SUN_SRC + ').' + yTest + ' The figures are raw and side by side; none is a forecast.</p>';
+  const notices = m => HAVE_LAND ? '<p class="n-note sp-notice"' + m + '>' + N.esc(LAND_NOTICES_LED) + '</p>' : '', modelsP = '<p class="n-note" style="margin-top:8px">' + models + '</p>';
+  const foot = SP_CALM ? notices(' style="margin-top:12px"') + spFold('How this was worked out', footP + modelsP) : footP + notices('') + modelsP;
+  return {title: 'Portfolio', sub: 'A target for a next round, placed by the score, against first come, first served', calm: true,
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['est', 'ESTIMATE'], ['syn', 'ASSUMED']], text: 'Room REAL (TGREDCO, tentative); ' + (HAVE_MODEL ? 'land, energy and the site model' : 'land and energy') + ' ESTIMATE; the limit per substation, the weights and the first-come draws ASSUMED.', short: 'Room REAL · land, energy' + (HAVE_MODEL ? ', site model' : '') + ' ESTIMATE · draws ASSUMED'},
-    body: ctl + '<div class="n-grid">' + p2 + p1 + '</div>' + foot + '<p class="n-note" style="margin-top:8px">' + models + '</p>',
+    body: ctl + '<div class="n-grid">' + p2 + p1 + '</div>' + foot,
     on: {
       size: el => N.setQuery({size: el.value, plants: '', cap: '', dcap: '', rows: ''}),
       plants: el => N.setQuery({plants: el.value, rows: ''}),
@@ -2017,19 +2142,24 @@ function portfolioScreen(ctx) {
     }};
 }
 </script>
-<script data-src="app/screens/problem.js">'use strict';
+<script data-src="app_calm_sample/screens/problem.js">'use strict';
 function problemScreen(ctx) {
+  spView(ctx);
   const P = PROB, nNone = NOT_FOUND.length, nLoc = SUBS.length - nNone;
   const pointTip = p => N.tip(p.subs.map(s => s.name).join(' · '), p.subs.flatMap(s => [
     ['Circle', circleName(s.circle)], ['Balance capacity', mw(s.bal) + (s.b33 != null && s.b33 > 0 ? ' (33 kV bus ' + mw(s.b33) + ')' : '')],
     ['Located', locShort(s)]]));
   const map = stateMap({px: 640, color: s => balClass(s.bal).color, tip: pointTip, href: s => N.href('plan/site/' + s.id),
     label: 'Map of Telangana: the EHV substations coloured by balance capacity'});
-  const p1 = '<section class="n-panel c-7"><div class="hd"><h2>The one public grid table says nearly every substation has room</h2>' + stamp('real', SHEET + '. ' + SHEET_NOTE) + '</div><div class="bd">' +
-    '<p class="n-note">Balance capacity for renewable injection at each EHV (extra-high-voltage, 132 kV and above) substation, summed over its buses. ' + N.esc(SHEET_NOTE) + '</p>' +
-    '<figure class="sp-mapfig">' + map + '</figure>' + balLegend('Balance capacity, MW (megawatt):') + tierKey() +
-    '<p class="n-note sp-foot">' + nLoc + '\u00a0of\u00a0' + SUBS.length + '\u00a0substations are on the map. The sheet has no coordinates: each was matched by name to OpenStreetMap, and the approximate ones are marked. ' +
-    '<b>' + nNone + ' were not found</b>; they are listed below with their grid figures, and the ranking flags them. Map ' + N.esc(OSM_CREDIT) + ', data of 13 Nov 2026; district outlines for illustration only.</p></div></section>';
+  const p1note = '<p class="n-note">Balance capacity for renewable injection at each EHV (extra-high-voltage, 132 kV and above) substation, summed over its buses. ' + N.esc(SHEET_NOTE) + '</p>',
+    p1pic = '<figure class="sp-mapfig">' + map + '</figure>' + balLegend('Balance capacity, MW (megawatt):') + tierKey(),
+    p1onMap = nLoc + '\u00a0of\u00a0' + SUBS.length + '\u00a0substations are on the map.',
+    p1rest = 'The sheet has no coordinates: each was matched by name to OpenStreetMap, and the approximate ones are marked. ' +
+    '<b>' + nNone + ' were not found</b>; they are listed below with their grid figures, and the ranking flags them. Map ' + N.esc(OSM_CREDIT) + ', data of 13 Nov 2026; district outlines for illustration only.',
+    p1foot = '<p class="n-note sp-foot">' + p1onMap + ' ' + p1rest + '</p>';
+  const p1 = '<section class="n-panel c-7"><div class="hd"><h2>' + spFind('The one public grid table shows room at ' + (P.substations - P.ss_balance_le0) + ' of ' + P.substations + ' substations',
+      'The one public grid table says nearly every substation has room') + '</h2>' + stamp('real', SHEET + '. ' + SHEET_NOTE) + '</div><div class="bd">' +
+    (SP_CALM ? '<p class="n-note sp-under">' + p1onMap + '</p>' + p1pic + spFold('How this was worked out', p1note) + spFold('Details', '<p class="n-note sp-foot">' + p1rest + '</p>') : p1note + p1pic + p1foot) + '</div></section>';
 
   const H = BAL_CLASSES.map(c => ({label: c.label, count: SUBS.filter(s => balClass(s.bal) === c).length}));
   const spread = N.columns({values: H.map(h => h.count), labels: ['none', 'up to 50', '50–100', '100–250', '250–500', 'over 500'], h: 220,
@@ -2042,11 +2172,11 @@ function problemScreen(ctx) {
     '<div class="n-stat"><div class="l">Median room per substation</div><div class="v n-num">' + N.num(P.ss_balance_median_mw) + '\u00a0MW</div><div class="s">one in ten has ' + N.num(P.ss_balance_p10_mw) + '\u00a0MW or less, one in ten ' + N.num(P.ss_balance_p90_mw) + '\u00a0MW or more</div></div>' +
     '<div class="n-stat"><div class="l">Renewable plants connected</div><div class="v n-num">' + P.ss_with_existing_re + '</div><div class="s">substations with existing injection; ' + (P.substations - P.ss_with_existing_re) + ' have none</div></div></div>' +
     '<h3>Substations by balance capacity, MW</h3>' + spread +
-    '<p class="n-note" style="margin-top:8px">The table lists ' + N.num(P.bus_rows) + ' bus rows; its own Total row, ' + N.num(P.balance_sum_mw) + ' MW of balance, equals our sum. ' +
+    spFold('Details', '<p class="n-note" style="margin-top:8px">The table lists ' + N.num(P.bus_rows) + ' bus rows; its own Total row, ' + N.num(P.balance_sum_mw) + ' MW of balance, equals our sum. ' +
     'By top voltage: ' + kv['400'].substations + ' at 400 kV, ' + kv['220'].substations + ' at 220 kV, ' + kv['132'].substations + ' at 132 kV. ' +
     P.bus_33kv_rows + ' substations have a 33 kV bus, where small plants that come in through 33/11 kV substations meet the EHV grid; together they show ' + N.num(P.bus_33kv_balance_sum_mw) + ' MW, which cannot simply be added up.</p>' +
     '<h3>How sites are chosen today</h3>' +
-    '<p class="n-note">In the 2025 PM-KUSUM Component A round, the distribution companies notified 33/11 kV substations with room (a list we could not find on public pages). Applicants found their own land within 5 km and filed online, and were selected <b>first come, first served, by the second of filing</b>, with a reverse auction where a substation was oversubscribed (TGREDCO\'s expression of interest of 22 Jan 2025). Nothing in that process compares one site with another.</p>' +
+    '<p class="n-note">In the 2025 PM-KUSUM Component A round, the distribution companies notified 33/11 kV substations with room (a list we could not find on public pages). Applicants found their own land within 5 km and filed online, and were selected <b>first come, first served, by the second of filing</b>, with a reverse auction where a substation was oversubscribed (TGREDCO\'s expression of interest of 22 Jan 2025). Nothing in that process compares one site with another.</p>') +
     '</div></section>';
 
   const asks = [['an AI [artificial intelligence]-based assessment of solar potential at individual substations', 'The learned model here is the site model only: ' + (HAVE_MODEL ? 'on the Ranking and the substation card; ' + MODEL_CAVEAT_LC.replace(/\.$/, '')
@@ -2056,28 +2186,29 @@ function problemScreen(ctx) {
     ['using land availability', 'Card: land within 5 km by cover and slope' + (HAVE_LAND ? '' : ' (in this build for ' + LAND_N + ' of ' + LOCATED_N + ' located substations)')],
     ['load profiles', 'Card: daytime load estimated from billing' + (typeof zoomScreen === 'function' ? '; zoom: daytime load summed from synthetic DTRs (SYNTHETIC)' : '')],
     ['and solar radiation data', 'Card: sunshine and estimated MWh per MW a year'], ['to rank viable locations', 'Ranking, and the portfolio within grid limits']];
+  const p3intro = '<p class="n-note">TISC 2026, challenge #10, Solution Sought, in its own words, and where each part is answered:</p>',
+    p3list = '<ol class="sp-asks">' + asks.map(a => '<li>“' + N.esc(a[0]) + '”<div class="n-note">' + N.esc(a[1]) + '</div></li>').join('') + '</ol>',
+    p3impact = '<p class="n-note">Expected impact: “High-potential solar sites identified and prioritised to support more informed renewable-energy planning.”</p>';
   const p3 = '<section class="n-panel c-5"><div class="hd"><h2>What the challenge asks</h2></div><div class="bd">' +
-    '<p class="n-note">TISC 2026, challenge #10, Solution Sought, in its own words, and where each part is answered:</p>' +
-    '<ol class="sp-asks">' + asks.map(a => '<li>“' + N.esc(a[0]) + '”<div class="n-note">' + N.esc(a[1]) + '</div></li>').join('') + '</ol>' +
-    '<p class="n-note">Expected impact: “High-potential solar sites identified and prioritised to support more informed renewable-energy planning.”</p></div></section>';
+    (SP_CALM ? p3list + spFold('Details', p3intro + p3impact) : p3intro + p3list + p3impact) + '</div></section>';
 
   const M = MATCH, hv = M.tier_b_holdout['name and voltage hidden'], pf = hv['place found: km from the true yard (n, median, p90, max)'], FB = M.fallback ? M.fallback['name and voltage hidden'] : null;
   const nfRows = NOT_FOUND.map(x => '<li><b class="nm">' + N.esc(x.name) + '</b><span>' + N.esc(circleName(x.circle)) + ' circle</span><span class="n-num">' + mw(x.bal) +
     (x.buses.split('/').indexOf('33') >= 0 ? ' · 33 kV bus ' + mw(x.b33) : ' · no 33 kV bus') + '</span></li>').join('');
-  const p4 = '<section class="n-panel c-7"><div class="hd"><h2>Putting the table on a map is part of the problem</h2>' + stamp('real', 'OpenStreetMap, Geofabrik extract, data of 13 Nov 2026; our recount') + stamp('est', 'The test of approximate points is ours, on the yards whose name and voltage agree (Data and method, Test 1)') + '</div><div class="bd">' +
+  const p4 = '<section class="n-panel c-7"><div class="hd"><h2>Putting the table on a map is part of the problem</h2>' + stamp('real', 'OpenStreetMap, Geofabrik extract, data of 13 Nov 2026; our recount') + stamp('est', 'The test of approximate points is ours, on the yards whose name and voltage agree (Data and method, Test 1)') + '</div><div class="bd">' + spFold('How this was worked out',
     '<p class="n-note">OpenStreetMap has ' + M.osm_recount.osm_substations_in_state + ' substations inside Telangana, ' + M.osm_recount.no_voltage_tag + ' of them with no voltage tag, and only ' + M.osm_recount.named_and_132kv_or_above + ' both named and tagged 132 kV or above, against ' + SUBS.length + ' names in the table. ' +
     'We matched in tiers and keep the tier on every screen: ' + M.by_tier.a + ' by name and voltage; ' + SUBS.filter(s => s.tier === 'b').length + ' at an OpenStreetMap substation near the place the name gives, or at the yard of an entry of the same name; ' + SUBS.filter(s => locKind(s) === 'town').length + ' at a town\'s point, ' + SUBS.filter(s => locKind(s) === 'hand').length + ' at a place we read from the name and ' + SUBS.filter(s => locKind(s) === 'section').length + ' at a TGSPDCL section\'s point, none of them a yard.</p>' +
-    '<p class="n-note" style="margin-top:8px">How good is an approximate point? Tested on the ' + M.by_tier.a + ' substations whose yard we know, hiding its name and voltage: the near-town rule picked a yard in ' + (hv.hit + hv.miss) + ' tests, and it was the same yard in ' + hv.hit + '; ' + (FB ? 'where it fell back to the town point (' + FB.n + ' tests), that point lay a median ' + N.f2(FB.median) + ' km from the yard' : 'where a place was found (' + pf[0] + ' tests), the place point lay a median ' + N.f2(pf[1]) + ' km from the yard') + '; in the other ' + hv['no place'] + ' no place of that name was found, so the rule gave no point. These yards are larger and better mapped than the rest, so the figures are likely on the kind side.</p>' +
+    '<p class="n-note" style="margin-top:8px">How good is an approximate point? Tested on the ' + M.by_tier.a + ' substations whose yard we know, hiding its name and voltage: the near-town rule picked a yard in ' + (hv.hit + hv.miss) + ' tests, and it was the same yard in ' + hv.hit + '; ' + (FB ? 'where it fell back to the town point (' + FB.n + ' tests), that point lay a median ' + N.f2(FB.median) + ' km from the yard' : 'where a place was found (' + pf[0] + ' tests), the place point lay a median ' + N.f2(pf[1]) + ' km from the yard') + '; in the other ' + hv['no place'] + ' no place of that name was found, so the rule gave no point. These yards are larger and better mapped than the rest, so the figures are likely on the kind side.</p>') +
     '</div></section>';
   const p5 = '<section class="n-panel"><div class="hd"><h2>' + nNone + ' substations whose location was not found</h2>' + stamp('real', SHEET) + '<span class="sub">balance capacity, and the 33 kV bus where there is one</span></div><div class="bd">' +
-    NAMES_P + '<ul class="sp-nf">' + nfRows + '</ul>' +
-    '<p class="n-note" style="margin-top:10px">No OpenStreetMap place or substation of these names was found near the other substations of their circle. They stay in every count; the ranking lists them with this reason and leaves them out of the land and sunshine figures.</p></div></section>';
-  return {title: 'The problem', sub: 'Where in Telangana should the next solar plants connect?',
+    spTerms(NAMES_P) + '<ul class="sp-nf">' + nfRows + '</ul>' +
+    spFold('Details', '<p class="n-note" style="margin-top:10px">No OpenStreetMap place or substation of these names was found near the other substations of their circle. They stay in every count; the ranking lists them with this reason and leaves them out of the land and sunshine figures.</p>') + '</div></section>';
+  return {title: 'The problem', sub: 'Where in Telangana should the next solar plants connect?', calm: true,
     prov: {kind: 'real', text: 'Public figures only: ' + SHEET + '; locations from OpenStreetMap (' + OSM_CREDIT + ').', short: 'Public figures only'},
     body: '<div class="n-grid stretch">' + p1 + p2 + p4 + p3 + p5 + '</div>'};
 }
 </script>
-<script data-src="app/screens/rank.js">'use strict';
+<script data-src="app_calm_sample/screens/rank.js">'use strict';
 const PLANTS = [
   {id: 'p1', label: '1 MW plants (PM-KUSUM-A, Indira Mahila Shakti)', opt: '1 MW (PM-KUSUM-A, Indira Mahila Shakti)', mw: 1, bus: '33', busText: '33 kV bus, the limit above its 33/11 kV substations', cap: 50},
   {id: 'p20', label: '20 MW plant at a 33 kV bus', mw: 20, bus: '33', busText: '33 kV bus (TGREDCO band 10.001–20 MW)', cap: 200},
@@ -2086,8 +2217,14 @@ const PLANTS = [
   {id: 'p200', label: '200 MW plant at a 400 kV bus', mw: 200, bus: '400', busText: '400 kV bus (above 150 MW)', cap: 2000}
 ];
 const RADIUS_NOTE = 'Within 5 km: PM-KUSUM-A\'s radius for 33/11 kV substations (expression of interest of 22 Jan 2025, “Key Points for registration”), reused here for an EHV substation';
+const RADIUS_TIP = 'Our reuse of the PM-KUSUM-A radius', SEARCH_4KM = 'the 4 km search radius is our choice',
+  LINK_33 = 'we take the EHV substation\'s 33 kV bus above those substations as their limit: our link',
+  LOAD_TIPS = ['Our link: the district the substation\'s point falls in, and the circle that serves that district. The sheet does not say which circles a substation feeds.',
+    'Our assumption: the share of the connected pumps running at once (Assumptions screen)', 'Our assumed supply hours for farm pumps (Assumptions screen)'];
+const upFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const ACRES_PER_MW = 4;
 const KM2_PER_ACRE = 1 / 247.105;
+const ACRES_IN_KM2 = 247.105;
 const busBal = (s, bus) => ({'33': s.b33, '132': s.b132, '220': s.b220, '400': s.b400})[bus];
 const hasBus = (s, bus) => s.buses.split('/').indexOf(bus) >= 0;
 const LOCATED_N = SUBS.filter(located).length, LAND_N = SUBS.filter(s => located(s) && s.land).length;
@@ -2150,6 +2287,7 @@ function assess(plant, W) {
 }
 
 function rankScreen(ctx) {
+  spView(ctx);
   const q = ctx.query, plant = plantOf(q), W = weightsOf(q), A = assess(plant, W);
   const sel = q.sel || (A.ranked[0] && A.ranked[0].s.id);
   const sizeSel = '<label class="n-field">Plant<select class="n-select" data-act="size">' + PLANTS.map(p => '<option value="' + p.id + '"' + (p === plant ? ' selected' : '') + '>' + N.esc(p.opt || p.label) + '</option>').join('') + '</select></label>';
@@ -2175,26 +2313,30 @@ function rankScreen(ctx) {
     attr: r => r.s.id === sel ? 'aria-current="true"' : '', rowCls: r => r.s.id === sel ? 'sel' : ''});
   const out = A.rows.filter(r => !r.viable), byWhy = {};
   out.forEach(r => { const k = r.checks.find(c => !c.ok).why; (byWhy[k] = byWhy[k] || []).push(r); });
-  const outList = Object.entries(byWhy).map(([k, rs]) => '<li><b>' + N.esc(k) + '</b> <span class="n-num">' + rs.length + '</span><div class="n-note">' + rs.slice(0, 40).map(r => '<span class="nm">' + N.esc(r.s.name) + '</span>').join(' · ') + (rs.length > 40 ? ' …' : '') + '</div></li>').join('');
+  const outList = Object.entries(byWhy).map(([k, rs]) => '<li><b>' + N.esc(k) + '</b> <span class="n-num">' + rs.length + '</span>' + spFold('Details', '<div class="n-note">' + rs.slice(0, 40).map(r => '<span class="nm">' + N.esc(r.s.name) + '</span>').join(' · ') + (rs.length > 40 ? ' …' : '') + '</div>') + '</li>').join('');
   const mapH = stateMap({px: 480, sel: sel, label: 'Viable substations by score',
     color: s => { const r = A.rows.find(x => x.s === s); return r && r.viable ? SCORE_COLORS[4 - Math.min(4, Math.floor(5 * (r.rank - 1) / A.ranked.length))] : 'muted'; },
     href: s => N.href('plan/site/' + s.id, Object.assign({size: plant.id}, backQuery(q), weightQuery(q))),
     tip: p => N.tip(p.subs.map(s => s.name).join(' · '), p.subs.map(s => { const r = A.rows.find(x => x.s === s); return [r.viable ? 'Rank ' + r.rank : 'Not viable', r.viable ? 'score ' + N.f2(r.score) : r.checks.find(c => !c.ok).why]; }))});
-  const body = TERMS_P + '<div class="n-filters">' + sizeSel + '<span class="sp-wlab">Weights</span>' + wSel + '</div>' +
+  const body = spTerms(TERMS_P) + '<div class="n-filters">' + sizeSel + '<span class="sp-wlab">Weights</span>' + wSel + '</div>' +
     '<div class="n-grid stretch"><section class="n-panel c-8"><div class="hd"><h2>' + A.ranked.length + ' of ' + SUBS.length + ' substations are viable for ' + N.esc(plant.label) + '</h2>' +
+    calmStamp('syn', [(HAVE_LAND ? 'Both limits, on room and on land, are' : 'The limit on room is') + ' our choice'].concat(plant.id === 'p1' ? [upFirst(LINK_33)] : [])) +
     (typeof portfolioScreen === 'function' ? '<span class="n-sp"></span><a class="lk" href="' + N.href('plan/portfolio', Object.assign({size: plant.id}, ...FACTORS.map(f => ({['w_' + f.id]: q['w_' + f.id] || ''})))) + '">Place a target of plants</a>' : '') + '</div>' +
     '<div class="bd"><p class="n-note sp-stamps">Room ' + stamp('real', SHEET + '. ' + SHEET_NOTE) + (HAVE_LAND ? ' · Land ' + stamp('est', 'ESA WorldCover 2021 and Copernicus DEM, within 5 km; “could be suitable” is our rule (ASSUMED): shrubland, grassland, bare or sparse, slope at most 5°') : '') +
     ' · MWh per MW ' + stamp('est', 'pvlib PVWatts on NASA POWER 2025; probably low in absolute terms (see a card); only the differences between sites count here') + (HAVE_MODEL ? ' · Site model ' + stamp('est', 'Learned from where renewable plants already connect: it shows where developers built, not where it is best to build; see Data and method') : '') +
     ' · Score ' + stamp('syn', 'Each factor as a share of the best viable substation, weighted by the planner (default ×1 each)') + '</p>' +
-    (HAVE_MODEL ? '<p class="n-note" style="margin-top:6px">Site model (a learned model): ' + N.esc(MODEL_CAVEAT_LC) + ' ' + N.esc(modelTestShort()) + '</p>' : '') + NAMES_P + '</div>' +
+    (HAVE_MODEL ? '<p class="n-note" style="margin-top:6px">Site model (a learned model): ' + N.esc(MODEL_CAVEAT_LC) + ' ' + N.esc(modelTestShort()) + '</p>' : '') + spTerms(NAMES_P) + '</div>' +
     '<div class="bd flush">' + table + '</div></section>' +
-    '<section class="n-panel c-4"><div class="hd"><h2>Where they are</h2></div><div class="bd">' + mapH + '<p class="n-note">By rank, in fifths: darkest the top fifth. White: not viable for this plant. Map ' + N.esc(OSM_CREDIT) + '.</p>' +
-    '<h3>Not viable for this plant: ' + out.length + '</h3>' + (out.length ? NAMES_P : '') + '<ul class="sp-out">' + outList + '</ul></div></section></div>' +
-    '<p class="n-note" style="margin-top:12px">Viable means the checks pass: a location, ' + (plant.id === 'p1' ? 'a 33 kV bus (1 MW plants of PM-KUSUM-A and Indira Mahila Shakti connect at 11 kV to a 33/11 kV substation, TGREDCO\'s band for plants up to 3 MW; we take the EHV substation\'s 33 kV bus above those substations as their limit: our link, ASSUMED)' : 'the bus this plant size connects to (TGREDCO\'s band)') + ', room on that bus at least the plant\'s size' + (HAVE_LAND ? ', and land that could be suitable for ' + ACRES_PER_MW + ' acres per MW' : '') + '. ' + ROOM_NOTE + ' ' +
-    'The score weighs each factor as a share of the best viable substation: room counted up to ' + N.num(plant.cap) + ' MW (beyond that, more room does not change a choice of this size), ' + (HAVE_LAND ? 'land without cropland up to the 90th percentile, ' : '') + 'sunshine' + (HAVE_MODEL ? ' and the site model' : '') + '. Sunshine varies little across Telangana (' + N.num(SUN.mwh_per_mw_ac.min) + ' to ' + N.num(SUN.mwh_per_mw_ac.max) + ' estimated MWh per MW a year), so it moves the score little. ' +
-    LAND_NOTE + modelOutText() + 'The score is a rule the planner sets, not a forecast' + (HAVE_MODEL ? '; the site model is one factor in it, and the planner can set its weight to ignore' : '') + '.</p>' +
+    '<section class="n-panel c-4"><div class="hd"><h2>Where they are</h2></div><div class="bd">' + mapH +
+    (SP_CALM ? '<h3>Not viable for this plant: ' + out.length + '</h3><ul class="sp-out">' + outList + '</ul>' +
+      spFold('Details', '<p class="n-note">By rank, in fifths: darkest the top fifth. White: not viable for this plant. Map ' + N.esc(OSM_CREDIT) + '.</p>' + (out.length ? NAMES_P : '')) :
+      '<p class="n-note">By rank, in fifths: darkest the top fifth. White: not viable for this plant. Map ' + N.esc(OSM_CREDIT) + '.</p>' +
+      '<h3>Not viable for this plant: ' + out.length + '</h3>' + (out.length ? NAMES_P : '') + '<ul class="sp-out">' + outList + '</ul>') + '</div></section></div>' +
+    spFold('How this was worked out', '<p class="n-note" style="margin-top:12px">Viable means the checks pass: a location, ' + (plant.id === 'p1' ? 'a 33 kV bus (1 MW plants of PM-KUSUM-A and Indira Mahila Shakti connect at 11 kV to a 33/11 kV substation, TGREDCO\'s band for plants up to 3 MW; ' + LINK_33 + ', ASSUMED)' : 'the bus this plant size connects to (TGREDCO\'s band)') + ', room on that bus at least the plant\'s size' + (HAVE_LAND ? ', and land that could be suitable for ' + ACRES_PER_MW + ' acres per MW' : '') + '. ' + ROOM_NOTE + ' ' +
+    'The score weighs each factor as a share of the best viable substation: room counted up to ' + N.num(plant.cap) + ' MW (beyond that, more room does not change a choice of this size), ' + (HAVE_LAND ? 'land without cropland up to the 90th percentile, ' : '') + 'sunshine' + (HAVE_MODEL ? ' and the site model' : '') + '. ' + (HAVE_LAND ? 'Both limits, on room and on land, are' : 'The limit on room is') + ' our choice (ASSUMED). Sunshine varies little across Telangana (' + N.num(SUN.mwh_per_mw_ac.min) + ' to ' + N.num(SUN.mwh_per_mw_ac.max) + ' estimated MWh per MW a year), so it moves the score little. ' +
+    LAND_NOTE + modelOutText() + 'The score is a rule the planner sets, not a forecast' + (HAVE_MODEL ? '; the site model is one factor in it, and the planner can set its weight to ignore' : '') + '.</p>') +
     (HAVE_LAND ? '<p class="n-note sp-notice">' + N.esc(LAND_NOTICES_LED) + '</p>' : '');
-  return {title: 'Ranking', sub: 'Viable extra-high-voltage (EHV) substations for a plant size, best first',
+  return {title: 'Ranking', sub: 'Viable extra-high-voltage (EHV) substations for a plant size, best first', calm: true,
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['est', 'ESTIMATE'], ['syn', 'ASSUMED']], text: 'Grid room REAL (TGREDCO, tentative); land and sunshine ESTIMATE from public data; weights ASSUMED, set by the planner.', short: 'Grid REAL · land, sun ESTIMATE · weights ASSUMED'},
     body: body,
     on: {
@@ -2256,21 +2398,26 @@ function loadPanel(s) {
   const dists = andList(z.districts) + (z.districts.length > 1 ? ' districts' : ' district');
   const reMid = z.re_connected_mw * LOAD.solar_shape_ist.slice(m0, m1).reduce((a, b) => a + b, 0) / (m1 - m0);
   const tip = 'From TGSPDCL\'s and TGNPDCL\'s billing for ' + LOAD.month + ' (REAL), low-tension consumers only; the daily shapes and the link from circle to substation are ASSUMED';
-  return head + stamp('est', tip) + '</div><div class="bd"><div class="sp-loadgrid"><div>' +
-    '<p class="n-note">The load of ' + N.esc(whose) + ' (' + N.esc(dists) + ') on an average day of ' + LOAD.month + ', hour by hour. ' +
+  const note1 = '<p class="n-note">The load of ' + N.esc(whose) + ' (' + N.esc(dists) + ') on an average day of ' + LOAD.month + ', hour by hour. ' +
     'The substation lies in ' + N.esc(s.district) + ' district, so we link it to ' + (z.circles.length > 1 ? 'those circles ' : 'that circle ') +
-    stamp('syn', 'Our link: the district the substation\'s point falls in, and the circle that serves that district. The sheet does not say which circles a substation feeds.') +
-    '. Context for the card, not a factor in the ranking.</p>' +
-    N.legend(LOAD.groups.map((g, i) => ({label: g.replace('(LT)', '(low-tension)'), color: LOAD_COL[i]})).concat(z.re_connected_mw > 0 ? [{label: 'renewable plants already connected, if all solar', color: 'var(--n-ink)', line: true}] : [])) +
-    loadChart(z, z.re_connected_mw) + loadChart(z, z.re_connected_mw, true) + '</div><div>' +
-    '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Load at midday, ' + hh(m0) + '–' + hh(m1) + '</div><div class="v n-num">' + N.num(z.midday_total_mw) + ' MW</div><div class="s">farm pumps ' + N.num(z.midday_mw['farm pumps']) + ' MW of it</div></div>' +
-    '<div class="n-stat"><div class="l">Renewable plants already connected</div><div class="v n-num">' + N.num(z.re_connected_mw) + ' MW</div><div class="s">at the ' + z.ehv_substations.length + ' EHV substations we located here (REAL); about ' + N.num(reMid) + ' MW at midday if all were solar</div></div></div>' +
-    '<p class="n-note">How it is made: each category\'s units billed in ' + LOAD.month + ' (REAL), spread over the day by an assumed shape that keeps the month\'s energy. ' +
+    stamp('syn', LOAD_TIPS[0]) +
+    '. Context for the card, not a factor in the ranking.</p>';
+  const whyA = '<b>Why load is not in the ranking yet:</b> we have load only for ' + (z.circles.length > 1 ? 'those ' + z.circles.length + ' circles together' : 'the whole circle') +
+    (z.ehv_substations.length > 1 ? ', so all ' + N.num(z.ehv_substations.length) + ' EHV substations we located there carry the same figures' : '') +
+    ', and only from one month of billing (' + LOAD.month + ').', whyB = 'Metered feeder loads for each substation would let load rank.';
+  const why = '<p class="n-note sp-why">' + whyA + ' ' + whyB + '</p>';
+  const pic = N.legend(LOAD.groups.map((g, i) => ({label: g.replace('(LT)', '(low-tension)'), color: LOAD_COL[i]})).concat(z.re_connected_mw > 0 ? [{label: 'renewable plants already connected, if all solar', color: 'var(--n-ink)', line: true}] : [])) +
+    loadChart(z, z.re_connected_mw) + loadChart(z, z.re_connected_mw, true);
+  const stats = '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Load at midday, ' + hh(m0) + '–' + hh(m1) + '</div><div class="v n-num">' + N.num(z.midday_total_mw) + ' MW</div><div class="s">farm pumps ' + N.num(z.midday_mw['farm pumps']) + ' MW of it</div></div>' +
+    '<div class="n-stat"><div class="l">Renewable plants already connected</div><div class="v n-num">' + N.num(z.re_connected_mw) + ' MW</div><div class="s">at the ' + z.ehv_substations.length + ' EHV substations we located here (REAL); about ' + N.num(reMid) + ' MW at midday if all were solar</div></div></div>';
+  const how = '<p class="n-note">How it is made: each category\'s units billed in ' + LOAD.month + ' (REAL), spread over the day by an assumed shape that keeps the month\'s energy. ' +
     'Farm pumps\' billed units do not measure their use, so connected horsepower × ' + LOAD.farm_rule.hp_to_kw + ' kW per hp × a diversity of ' + LOAD.farm_rule.diversity + ' ' +
-    stamp('syn', 'Our assumption: the share of the connected pumps running at once (Assumptions screen)') + ' gives the most running at once; we assume all of that from ' +
-    fh.from + ' to ' + fh.to + ' and a share of ' + fh.lo + ' to ' + fh.hi + ' at night ' + stamp('syn', 'Our assumed supply hours for farm pumps (Assumptions screen)') + '. ' +
-    'Low-tension consumers only: the files hold no high-tension consumers. TGERC\'s order of 10 Jul 2026 licenses TGRPDCL, the new farm power company, for farm, lift-irrigation and drinking-water connections; the ' + LOAD.month + ' files of both companies still list farm services with their connected horsepower.</p>' +
-    '<p class="n-note">Where the midday load is below what the plants already connected make at midday, power from a new plant has to go up to the EHV grid at that hour; the load flow study the sheet mentions decides whether that is allowed.</p></div></div></div></section>';
+    stamp('syn', LOAD_TIPS[1]) + ' gives the most running at once; we assume all of that from ' +
+    fh.from + ' to ' + fh.to + ' and a share of ' + fh.lo + ' to ' + fh.hi + ' at night ' + stamp('syn', LOAD_TIPS[2]) + '. ' +
+    'Low-tension consumers only: the files hold no high-tension consumers. TGERC\'s order of 10 Jul 2026 licenses TGRPDCL, the new farm power company, for farm, lift-irrigation and drinking-water connections; the ' + LOAD.month + ' files of both companies still list farm services with their connected horsepower.</p>';
+  const last = '<p class="n-note">Where the midday load is below what the plants already connected make at midday, power from a new plant has to go up to the EHV grid at that hour; the load flow study the sheet mentions decides whether that is allowed.</p>';
+  return head + stamp('est', tip) + calmStamp('syn', LOAD_TIPS) + '</div><div class="bd">' + (SP_CALM ? '<p class="n-note sp-why">' + whyA + '</p><div class="sp-loadgrid"><div>' + pic + '</div><div>' + stats + spFold('How this was worked out', note1 + how + last + '<p class="n-note">' + whyB + '</p>')
+    : '<div class="sp-loadgrid"><div>' + note1 + why + pic + '</div><div>' + stats + how + last) + '</div></div></div></section>';
 }
 const LAND = [['C', 'cropland', '#d9c36a'], ['S', 'shrubland', '#a3b86c'], ['G', 'grassland', '#c6d98f'], ['R', 'bare / sparse vegetation', '#d8cfc0'],
   ['T', 'tree cover', '#3f7f4f'], ['B', 'built-up', '#b04a3f'], ['W', 'permanent water', '#5d8fc7'], ['H', 'herbaceous wetland', '#76b5a8'], ['N', 'other', '#cfcac0']];
@@ -2313,7 +2460,7 @@ function locText(s, plant, q) {
     const n = (w.match(/(\d+) other candidate yard/) || [0, 0])[1];
     const what = /^OSM name agrees/.test(w) ? yardName + ' has the same name but no voltage tag' :
       'No OpenStreetMap substation carries this name; drawn at ' + (s.osm ? 'the substation “' + N.esc(s.osm) + '”' : 'an unnamed substation') + (s.osmkv ? ', tagged ' + kvText(s.osmkv) : ', with no voltage tag');
-    return what + '. It is ' + N.f2(s.yardkm) + ' km from the place ' + placeText(s) + ', and ' + (+n ? n + ' other substation' + (+n > 1 ? 's' : '') + ' could also fit within 4 km' : 'the only substation that could fit within 4 km') + ref + '.';
+    return what + '. It is ' + N.f2(s.yardkm) + ' km from the place ' + placeText(s) + ', and ' + (+n ? n + ' other substation' + (+n > 1 ? 's' : '') + ' could also fit within 4 km' : 'the only substation that could fit within 4 km') + ref + '; ' + SEARCH_4KM + ' (ASSUMED).';
   }
   if (s.tier === 'c') {
     if (/^approximate \(town\)/.test(w)) return 'No OpenStreetMap substation within 4 km of the place could stand for it, so it is drawn at the place ' + placeText(s) + ' itself.';
@@ -2337,7 +2484,66 @@ function howGood(s) {
     : 'the place point lay a median ' + N.f2(pf[1]) + ' km from the true yard, and more than ' + N.f2(pf[2]) + ' km in one case in ten (' + pf[0] + ' tests, picks and fall-backs together).');
   return '';
 }
+const plantsOnLand = (km2, plant) => km2 == null ? null : Math.floor(km2 * ACRES_IN_KM2 / (plant.mw * ACRES_PER_MW) + 1e-9);
+const plantsOnBus = (s, plant) => hasBus(s, plant.bus) && busBal(s, plant.bus) != null ? Math.max(0, Math.floor(busBal(s, plant.bus) / plant.mw + 1e-9)) : null;
+const plantWord = n => N.num(n) + (n === 1 ? ' plant' : ' plants');
+function fitDisc(L, sideKm, label) {
+  if (!L.grid) return '';
+  const n = L.gn, per = n / 10, c = n / 2;
+  let fit = '';
+  for (let y = 0; y < n; y++) {
+    const row = L.grid.slice(y * n, (y + 1) * n);
+    for (let x = 0; x < n;) {
+      const ok = 'SGR'.indexOf(row[x]) >= 0; let e = x + 1;
+      while (e < n && ('SGR'.indexOf(row[e]) >= 0) === ok) e++;
+      if (ok) fit += '<rect x="' + x + '" y="' + y + '" width="' + (e - x + 0.03) + '" height="1.03"/>';
+      x = e;
+    }
+  }
+  const side = sideKm * per, half = side / 2;
+  return '<svg class="sp-fitdisc" viewBox="-1 -1 ' + (n + 2) + ' ' + (n + 2) + '" role="img" aria-label="' + N.esc(label) + '">' +
+    '<circle class="bg" cx="' + c + '" cy="' + c + '" r="' + c + '"/><g class="fit" shape-rendering="crispEdges">' + fit + '</g>' +
+    '<circle class="rim" cx="' + c + '" cy="' + c + '" r="' + c + '"/>' +
+    (side > 0 ? '<rect class="need" x="' + (c - half).toFixed(2) + '" y="' + (c - half).toFixed(2) + '" width="' + side.toFixed(2) + '" height="' + side.toFixed(2) + '"/>' +
+      (side < 1.6 ? '<circle class="ring" cx="' + c + '" cy="' + c + '" r="2.2"/>' : '') : '') +
+    '<g class="sc"><rect x="0" y="' + (n - 0.25) + '" width="' + per + '" height="0.45"/><text x="0" y="' + (n - 0.9) + '">1 km</text></g></svg>';
+}
+function fitPicture(s, plant) {
+  const L = s.land;
+  if (!located(s) || !L) return '';
+  const byLand = plantsOnLand(L.suit_nocrop, plant), byAll = plantsOnLand(L.suit, plant), byBus = plantsOnBus(s, plant), hb = byBus != null;
+  const bus = plant.bus + ' kV bus', of = 'of ' + plant.mw + ' MW', need = plant.mw * ACRES_PER_MW;
+  const top = Math.max(byLand, hb ? byBus : 0, 1), lim = hb ? Math.min(byLand, byBus) : null, pct = v => (100 * v / top).toFixed(2) + '%';
+  const title = !hb ? 'Land for ' + plantWord(byLand) + ' ' + of + ', but no ' + bus + ' here'
+    : 'Land for ' + plantWord(byLand) + ' ' + of + ', bus room for ' + N.num(byBus) + ': ' + (byBus < byLand ? 'the grid is the tighter limit here' : byBus > byLand ? 'the land is the tighter limit here' : 'the two limits are level here');
+  const diff = !hb ? 'A plant of this size connects at a ' + bus + ', and this substation has none.'
+    : byBus < byLand ? 'Land for <b class="n-num">' + N.num(byLand - byBus) + '</b> more ' + (byLand - byBus === 1 ? 'plant' : 'plants') + ' than the ' + bus + ' has room for.'
+    : byBus > byLand ? 'Bus room for <b class="n-num">' + N.num(byBus - byLand) + '</b> more ' + (byBus - byLand === 1 ? 'plant' : 'plants') + ' than this land could hold.'
+    : 'The land and the ' + bus + ' could take the same number of plants.';
+  const acres = Math.floor(L.suit_nocrop * ACRES_IN_KM2 + 1e-9);
+  const landTip = N.tip('By land (ESTIMATE)', [['Could be suitable, no cropland', N.f2(L.suit_nocrop) + ' km² within 5 km: ' + N.num(acres) + ' acres'],
+    ['One plant ' + of + ' needs', N.num(need) + ' acres (' + ACRES_PER_MW + ' acres per MW, TGREDCO)'], ['Plants that fit, rounded down', N.num(byLand)], ['With cropland, for plants on stilts', N.num(byAll)]]);
+  const busTip = hb ? N.tip('By the ' + bus + ' (REAL, tentative)', [['Balance capacity', roomMW(busBal(s, plant.bus))], ['One plant', plant.mw + ' MW'], ['Plants that fit, rounded down', N.num(byBus)]]) : '';
+  const sel = '<label class="n-field sp-fit-size">Plant size<select class="n-select" data-act="size">' + PLANTS.map(p => '<option value="' + p.id + '"' + (p === plant ? ' selected' : '') + '>' + N.esc(p.opt || p.label) + '</option>').join('') + '</select></label>';
+  const stampBus = stamp('real', SHEET + '. ' + SHEET_NOTE) + (plant.bus === '33' && plant.mw <= 2 ? ' ' + stamp('syn', 'Our link: a plant of this size connects at 11 kV to a 33/11 kV substation; we take the EHV substation\'s 33 kV bus above those substations as its limit') : '');
+  const stack = '<div class="sp-fit-stack' + (hb ? (100 * lim / top > 55 ? ' far' : '') : ' nolim') + '" style="--lim:' + pct(hb ? lim : 0) + (hb && lim > 0 ? ';--lim-min:6px' : '') + '">' +
+    '<div class="sp-fit-tr land"' + landTip + '><i' + (byLand > 0 ? ' class="on"' : '') + ' style="width:' + pct(byLand) + '"></i></div>' +
+    (hb ? '<div class="sp-fit-lim">' + (byBus <= byLand ? 'Limit of the ' + bus + ': ' + plantWord(byBus) : 'Limit of the land: ' + plantWord(byLand)) + '</div>' +
+      '<div class="sp-fit-tr bus"' + busTip + '><i' + (byBus > 0 ? ' class="on"' : '') + ' style="width:' + pct(byBus) + '"></i></div>' : '') + '</div>';
+  const hint = ' Hover or tap a bar for the working.';
+  const kNeed = hb && byBus > 0 ? 'Green square, to scale: the ' + N.num(byBus * need) + ' acres that ' + plantWord(byBus) + ' ' + of + ' need.' : '';
+  const key = '<span><i class="k-land"></i>Grey on the disc: land that could be suitable, no cropland (' + d1(L.suit_nocrop) + ' km² within 5 km, north up). This is not land that is available.' + (kNeed ? '' : hint) + '</span>' +
+    (kNeed ? '<span><i class="k-need"></i>' + kNeed + hint + '</span>' : '');
+  return '<figure class="sp-fit"><h3 class="sp-fit-t">' + N.esc(title) + '</h3>' +
+    '<div class="sp-fit-g"><div class="sp-fit-map">' + fitDisc(L, hb ? Math.sqrt(byBus * need / ACRES_IN_KM2) : 0, 'Land within 5 km of ' + s.name + ' that could be suitable, and, to scale, the land the bus\'s plants need') + '</div>' +
+    '<div class="sp-fit-bars"><div class="sp-fit-lb"><span class="w">Land within 5 km, without cropland, could hold ' + stamp('est', 'ESA WorldCover 2021 and Copernicus DEM, within 5 km; “could be suitable” is our rule (ASSUMED): shrubland, grassland, bare or sparse, slope at most 5°; four acres per MW is TGREDCO\'s figure') + '</span>' +
+    '<span class="q"><b class="v n-num">' + N.num(byLand) + '</b> ' + (byLand === 1 ? 'plant' : 'plants') + '</span></div>' + stack +
+    (hb ? '<div class="sp-fit-lb"><span class="w">The ' + bus + ' has room for ' + stampBus + '</span><span class="q"><b class="v n-num">' + N.num(byBus) + '</b> ' + (byBus === 1 ? 'plant' : 'plants') + '</span></div>' : '') +
+    '<div class="sp-fit-ft"><p class="sp-fit-d">' + diff + '</p>' + sel + '</div></div></div>' +
+    '<figcaption class="sp-fit-key">' + key + '</figcaption></figure>';
+}
 function siteScreen(ctx) {
+  spView(ctx);
   const s = BY_ID[ctx.params.id];
   if (!s) return {title: 'Not found', body: '<p>No substation ' + N.esc(ctx.params.id) + '.</p>'};
   const plant = plantOf(ctx.query), W = weightsOf(ctx.query), A = assess(plant, W), r = A.rows.find(x => x.s === s);
@@ -2345,38 +2551,40 @@ function siteScreen(ctx) {
   const buses = s.buses.split('/').map(b => '<tr><td>' + b + ' kV</td><td class="r n-num">' + roomMW(busBal(s, b)) + '</td></tr>').join('');
   const grid = '<section class="n-panel"><div class="hd"><h2>Grid</h2>' + stamp('real', SHEET + '. ' + SHEET_NOTE) + '</div><div class="bd">' +
     '<div class="n-tablewrap"><table class="n-table"><thead><tr><th>Bus</th><th class="r">Balance capacity</th></tr></thead><tbody>' + buses + '</tbody></table></div>' +
-    '<p class="n-note" style="margin-top:8px">Transformers: ' + N.esc(s.ptr || '–') + (s.mva ? ' (' + mvaText(s.mva) + ' MVA)' : '') + '. Renewable injection already connected: ' + mw(s.re) + '; tentative feasibilities: ' + mw(s.tent) + '. Sheet rows ' + N.esc(s.rows) + '. ' + ROOM_NOTE + ' ' + N.esc(SHEET_NOTE) + '</p></div></section>';
+    spFold('Details', '<p class="n-note" style="margin-top:8px">Transformers: ' + N.esc(s.ptr || '–') + (s.mva ? ' (' + mvaText(s.mva) + ' MVA)' : '') + '. Renewable injection already connected: ' + mw(s.re) + '; tentative feasibilities: ' + mw(s.tent) + '. Sheet rows ' + N.esc(s.rows) + '. ' + ROOM_NOTE + ' ' + N.esc(SHEET_NOTE) + '</p>') + '</div></section>';
   const pt = s.point_with && !s.yard_with ? ' Drawn at the same point as ' + s.point_with.split(';').map(i => subLink(i, plant, ctx.query)).join(', ') + '.' : '';
   const hg = howGood(s);
-  const location = '<section class="n-panel"><div class="hd"><h2>Location</h2><span class="sp-tier ' + TIER[s.tier].cls + '">' + N.esc(locShort(s)) + (s.conf && s.tier === 'b' ? ', ' + N.esc(s.conf) + ' confidence' : '') + '</span>' + locStamp(s) + '</div><div class="bd">' +
+  const locNotes = '<p class="n-note">' + locText(s, plant, ctx.query) + pt + '</p>' + (hg ? '<p class="n-note" style="margin-top:6px">' + hg + '</p>' : '');
+  const location = '<section class="n-panel"><div class="hd"><h2>Location</h2><span class="sp-tier ' + TIER[s.tier].cls + '">' + N.esc(locShort(s)) + (s.conf && s.tier === 'b' ? ', ' + N.esc(s.conf) + ' confidence' : '') + '</span>' + locStamp(s) +
+    calmStamp('syn', locNotes.indexOf(SEARCH_4KM + ' (ASSUMED)') >= 0 ? [upFirst(SEARCH_4KM)] : null) + '</div><div class="bd">' +
     (loc ? '<div class="sp-cardmap">' + stateMap({px: 300, sel: s.id, focus: true, label: 'Where ' + s.name + ' is'}) + '</div>' : '') +
-    '<p class="n-note">' + locText(s, plant, ctx.query) + pt + '</p>' +
-    (hg ? '<p class="n-note" style="margin-top:6px">' + hg + '</p>' : '') +
+    spFold('How this was worked out', locNotes) +
     (s.yard_with ? '<p class="sp-flag">' + N.icon('flag', 15) + '<span>Shares its OpenStreetMap yard with ' + s.yard_with.split(';').map(i => subLink(i, plant, ctx.query)).join(', ') + ' (co-located, or not mapped separately), so the two are not independent evidence; land and sunshine are the same for both.</span></p>' :
       s.flag ? '<p class="sp-flag">' + N.icon('flag', 15) + '<span>' + (typeof cardFlags === 'function' ? cardFlags(s).join(' ') : N.esc(s.flag.charAt(0).toUpperCase() + s.flag.slice(1))) + '</span></p>' : '') +
-    (loc ? '<p class="n-note" style="margin-top:6px">' + s.lat.toFixed(5) + ' N, ' + s.lon.toFixed(5) + ' E · Map ' + N.esc(OSM_CREDIT) + '</p>' : '') + '</div></section>';
+    (loc ? spFold('Details', '<p class="n-note" style="margin-top:6px">' + s.lat.toFixed(5) + ' N, ' + s.lon.toFixed(5) + ' E · Map ' + N.esc(OSM_CREDIT) + '</p>') : '') + '</div></section>';
   const yc = DATA.yield_check.years;
   const sun = '<section class="n-panel"><div class="hd"><h2>Sunshine</h2>' + stamp('est', 'NASA POWER hourly 2025 (modelled, REAL source) through pvlib PVWatts with ASSUMED settings') + '</div><div class="bd">' +
     (s.mwh == null ? '<p class="n-note">No location, so no sunshine figure.</p>' :
       '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Sunshine on flat ground, 2025</div><div class="v n-num">' + N.num(s.ghi) + '</div><div class="s">kWh per m²</div></div>' +
       '<div class="n-stat"><div class="l">Estimated energy</div><div class="v n-num">' + N.num(s.mwh) + '</div><div class="s">MWh per MW a year; state range ' + N.num(SUN.mwh_per_mw_ac.min) + '–' + N.num(SUN.mwh_per_mw_ac.max) + '</div></div></div>' +
-      '<p class="n-note">Tested against NTPC\'s floating plant at Ramagundam: on days with data the model gave ' + yc['2025'].daily_all_days.model_mean_mwh_per_mw_day + ' MWh per MW a day against ' + yc['2025'].daily_all_days.real_mean_mwh_per_mw_day + ' measured in 2025, and ' + yc['2024'].daily_all_days.model_mean_mwh_per_mw_day + ' against ' + yc['2024'].daily_all_days.real_mean_mwh_per_mw_day + ' in 2024. So the absolute figure is probably low; the ranking uses only the differences between sites. ' +
+      spFold('How this was worked out', '<p class="n-note">Tested against NTPC\'s floating plant at Ramagundam: on days with data the model gave ' + yc['2025'].daily_all_days.model_mean_mwh_per_mw_day + ' MWh per MW a day against ' + yc['2025'].daily_all_days.real_mean_mwh_per_mw_day + ' measured in 2025, and ' + yc['2024'].daily_all_days.model_mean_mwh_per_mw_day + ' against ' + yc['2024'].daily_all_days.real_mean_mwh_per_mw_day + ' in 2024. So the absolute figure is probably low; the ranking uses only the differences between sites. ' +
       'The sunshine is from POWER (Prediction Of Worldwide Energy Resources) of NASA (the United States’ National Aeronautics and Space Administration); it comes on 1° cells, about 110 km by 105 km' + (s.suncell ? (() => { const k = SUBS.filter(o => o !== s && located(o) && o.suncell === s.suncell).length;
-        return '; this site\'s cell is ' + cellText(s.suncell) + (k ? ', and it shares its value with the ' + (k === 1 ? 'one other located substation' : N.num(k) + ' other located substations') + ' in that cell.' : ', and no other located substation lies in that cell.'); })() : '.') + '</p>') + '</div></section>';
+        return '; this site\'s cell is ' + cellText(s.suncell) + (k ? ', and it shares its value with the ' + (k === 1 ? 'one other located substation' : N.num(k) + ' other located substations') + ' in that cell.' : ', and no other located substation lies in that cell.'); })() : '.') + '</p>')) + '</div></section>';
   let land;
   if (!s.land) land = '<section class="n-panel"><div class="hd"><h2>Land within 5 km</h2></div><div class="bd"><p class="n-note">' + (loc ? 'Not in this build yet.' : 'No location, so no land figure.') + '</p></div></section>';
   else {
     const L = s.land, cls = L.cls, have = LAND.filter(l => cls[l[1]]);
     const shared = s.point_with ? '<p class="n-note" style="margin-top:6px">The same land as ' + s.point_with.split(';').map(i => subLink(i, plant, ctx.query)).join(', ') + ', drawn at the same point: count it once.</p>' : '';
-    land = '<section class="n-panel"><div class="hd"><h2>Land within 5 km</h2>' + stamp('est', 'ESA WorldCover 2021 (CC BY 4.0) and Copernicus DEM GLO-30; our rule for “could be suitable” is ASSUMED') + '</div><div class="bd">' +
+    land = '<section class="n-panel"><div class="hd"><h2>Land within 5 km</h2>' + stamp('est', 'ESA WorldCover 2021 (CC BY 4.0) and Copernicus DEM GLO-30; our rule for “could be suitable” is ASSUMED') +
+      calmStamp('syn', [RADIUS_TIP]) + '</div><div class="bd">' +
       '<div class="sp-landfig"><figure>' + landPicture(L, s.name) + '<figcaption>Land cover 2021, north up; the red dot is ' + LOC_DOT[locKind(s)] + '. Hatched: slope above 5°.</figcaption></figure><div>' +
       N.segbar(have.map(l => ({value: cls[l[1]], color: l[2], label: l[1] + ', km²'})), {label: 'Land cover within 5 km'}) +
       N.legend(have.map(l => ({label: l[1] + ' ' + d1(cls[l[1]]) + ' km²', color: l[2]}))) + '</div></div>' +
       '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Could be suitable, no cropland</div><div class="v n-num">' + d1(L.suit_nocrop) + ' km²</div><div class="s">shrubland, grassland, bare; slope at most 5°; for ground-mounted plants</div></div>' +
       '<div class="n-stat"><div class="l">Cropland, slope at most 5°</div><div class="v n-num">' + d1(L.suit_crop) + ' km²</div><div class="s">' + N.esc(STILTS_SHORT) + ', with crops grown below</div></div>' +
       '<div class="n-stat"><div class="l">Slope</div><div class="v n-num">' + d1(L.slope_med) + '°</div><div class="s">median; one in ten points steeper than ' + d1(L.slope_p90) + '°</div></div></div>' +
-      '<p class="n-note">' + N.esc(RADIUS_NOTE) + ' ' + stamp('syn', 'Our reuse of the PM-KUSUM-A radius') + '.</p>' +
-      '<p class="n-note" style="margin-top:6px">Land cover of 2021 is not land that is available: ownership and lease come from land records. A ' + plant.mw + ' MW plant needs about ' + N.num(plant.mw * ACRES_PER_MW) + ' acres (' + (plant.mw * ACRES_PER_MW * KM2_PER_ACRE < 1 ? N.f2(plant.mw * ACRES_PER_MW * KM2_PER_ACRE) : d1(plant.mw * ACRES_PER_MW * KM2_PER_ACRE)) + ' km²) at ' + ACRES_PER_MW + ' acres per MW (TGREDCO).</p>' + shared +
+      spFold('How this was worked out', '<p class="n-note">' + N.esc(RADIUS_NOTE) + ' ' + stamp('syn', RADIUS_TIP) + '.</p>' +
+      '<p class="n-note" style="margin-top:6px">Land cover of 2021 is not land that is available: ownership and lease come from land records. A ' + plant.mw + ' MW plant needs about ' + N.num(plant.mw * ACRES_PER_MW) + ' acres (' + (plant.mw * ACRES_PER_MW * KM2_PER_ACRE < 1 ? N.f2(plant.mw * ACRES_PER_MW * KM2_PER_ACRE) : d1(plant.mw * ACRES_PER_MW * KM2_PER_ACRE)) + ' km²) at ' + ACRES_PER_MW + ' acres per MW (TGREDCO).</p>' + shared) +
       '<p class="n-note sp-notice">' + N.esc(LAND_NOTICES_LED) + '</p></div></section>';
   }
   let model = '';
@@ -2388,8 +2596,8 @@ function siteScreen(ctx) {
     model = '<section class="n-panel"><div class="hd"><h2>Site model (a learned model)' + (MODEL_STATE === 'tried' ? ', tried: not in the score' : '') + '</h2>' + stamp('est', 'Learned from where renewable plants already connect (the TGREDCO file, REAL), on our land and sunshine figures (ESTIMATE)') + '</div><div class="bd">' +
       '<div class="n-stats sp-stats"><div class="n-stat"><div class="l">Score</div><div class="v n-num">' + N.f2(sm.score) + '</div><div class="s">0 to 1: how much this place looks like those where developers connected</div></div>' +
       '<div class="n-stat"><div class="l">With its circle held out</div><div class="v n-num">' + N.f2(sm.held) + '</div><div class="s">from a model that never saw its circle</div></div></div>' +
-      (cs.length ? '<p class="n-note">What moves its score most, against an average place: ' + cs.map(e => N.esc(nm[e[0]]) + ': ' + (e[1] / wt[e[0]] > 0 ? 'above' : 'below') + ' average, ' + (e[1] > 0 ? 'raises it' : 'lowers it')).join('; ') + '.</p>' : '') +
-      '<p class="n-note">' + (MODEL_STATE === 'tried' ? 'Tried, did not beat the rule: shown for reference; it does not enter the score. ' : '') + N.esc(MODEL_CAVEAT) + ' ' + N.esc(modelTestText()) + '</p></div></section>';
+      spFold('How this was worked out', (cs.length ? '<p class="n-note">What moves its score most, against an average place: ' + cs.map(e => N.esc(nm[e[0]]) + ': ' + (e[1] / wt[e[0]] > 0 ? 'above' : 'below') + ' average, ' + (e[1] > 0 ? 'raises it' : 'lowers it')).join('; ') + '.</p>' : '') +
+      '<p class="n-note">' + (MODEL_STATE === 'tried' ? 'Tried, did not beat the rule: shown for reference; it does not enter the score. ' : '') + N.esc(MODEL_CAVEAT) + ' ' + N.esc(modelTestText()) + '</p>') + '</div></section>';
   }
   const checks = '<ul class="sp-checks">' + r.checks.map(c => '<li class="' + (c.ok ? 'ok' : 'no') + '">' + N.icon(c.ok ? 'circle-check' : 'circle-alert', 16) + N.esc(c.text) + '</li>').join('') + '</ul>';
   const parts = r.viable ? N.table({sortable: false, rows: FACTORS.filter(f => f.ok()), cols: [
@@ -2400,17 +2608,20 @@ function siteScreen(ctx) {
     (HAVE_MODEL ? '<p class="n-note">The site model: ' + N.esc(MODEL_CAVEAT_LC) + '</p>' : '') : '';
   const verdict = '<section class="n-panel"><div class="hd"><h2>' + (r.viable ? 'Rank ' + r.rank + ' of ' + A.ranked.length + ' for ' + N.esc(plant.label) : 'Not viable for ' + N.esc(plant.label)) + '</h2>' +
     (r.viable ? '<span class="sub">score ' + N.f2(r.score) + '</span>' : '') + '<span class="n-sp"></span>' +
+    (SP_CALM ? '<span class="sp-lks">' : '') +
     (typeof zoomScreen === 'function' && ZOOM && ZOOM.sources.concat(ZOOM.near).some(e => e.id === s.id) ? '<a class="lk" href="' + N.href('plan/zoom') + '">The 33/11 kV substations below it</a> · ' : '') +
-    (typeof cardsScreen === 'function' ? '<a class="lk" href="' + N.href('plan/cards', Object.assign({size: plant.id, ids: s.id}, weightQuery(ctx.query))) + '">Print this card</a> · ' : '') + '<a class="lk" href="' + N.href('plan/rank', Object.assign({size: plant.id, sel: s.id, at: 1}, backQuery(ctx.query), weightQuery(ctx.query))) + '">Back to the ranking</a></div><div class="bd">' +
-    '<div class="sp-two"><div><h3>Checks</h3>' + checks + '</div><div>' + (parts ? '<h3>How the score is made</h3>' + parts : '') + '</div></div></div></section>';
+    (typeof cardsScreen === 'function' ? '<a class="lk" href="' + N.href('plan/cards', Object.assign({size: plant.id, ids: s.id}, weightQuery(ctx.query))) + '">Print this card</a> · ' : '') + '<a class="lk" href="' + N.href('plan/rank', Object.assign({size: plant.id, sel: s.id, at: 1}, backQuery(ctx.query), weightQuery(ctx.query))) + '">Back to the ranking</a>' +
+    (SP_CALM ? '</span>' : '') + '</div><div class="bd">' + fitPicture(s, plant) +
+    '<div class="sp-two"><div><h3>Checks</h3>' + checks + '</div><div>' + (parts ? spFold('How this was worked out', '<h3>How the score is made</h3>' + parts) : '') + '</div></div></div></section>';
   const shown = shownNames(s);
-  return {title: s.name, sub: s.buses + ' kilovolt (kV) · ' + circleName(s.circle) + ' circle of the Transmission Corporation of Telangana, as the sheet names it',
+  return {title: s.name, sub: s.buses + ' kilovolt (kV) · ' + circleName(s.circle) + ' circle of the Transmission Corporation of Telangana, as the sheet names it', calm: true,
     crumbs: [['Ranking', N.href('plan/rank', Object.assign({size: plant.id}, weightQuery(ctx.query)))], ['Substation']], nameKey: nameKey(shown, shown.length > 1 ? 'In the names on this screen, as the public list writes them, ' : ''),
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['est', 'ESTIMATE']], text: 'Grid figures REAL (TGREDCO, tentative); ' + (located(s) ? 'location: ' + LOC_SOURCE[locKind(s)] + '; land and sunshine ESTIMATE from public data.' : 'location not found, so no land or sunshine figures.'), short: 'Grid REAL · ' + (located(s) ? 'location ' + locShort(s) : 'location not found')},
-    body: TERMS_P + '<div class="n-grid">' + verdict + '<div class="c-6 sp-col">' + location + grid + model + '</div><div class="c-6 sp-col">' + land + sun + '</div>' + loadPanel(s) + '</div>'};
+    body: spTerms(TERMS_P) + '<div class="n-grid">' + verdict + '<div class="c-6 sp-col">' + location + grid + model + '</div><div class="c-6 sp-col">' + land + sun + '</div>' + loadPanel(s) + '</div>',
+    on: {size: el => N.setQuery({size: el.value})}};
 }
 </script>
-<script data-src="app/screens/start.js">'use strict';
+<script data-src="app_calm_sample/screens/start.js">'use strict';
 function startScreen() {
   const P = PROB, nLoc = SUBS.filter(located).length;
   const fig = (val, lab, k, tip) => '<div><div class="v n-num">' + val + '</div><div class="fl">' + lab + ' ' + stamp(k || 'real', tip) + '</div></div>';
@@ -2436,7 +2647,7 @@ function balLegend(title) {
   return (title ? '<div class="sp-lt">' + N.esc(title) + '</div>' : '') + '<div class="sp-legend">' + BAL_CLASSES.map(c => '<span><i style="background:' + (c.color === 'none' ? 'var(--n-surface)' : c.color) + '"' + (c.color === 'none' ? ' class="hollow"' : '') + '></i>' + N.esc(c.label) + '</span>').join('') + '</div>';
 }
 </script>
-<script data-src="app/screens/zoom.js">'use strict';
+<script data-src="app_calm_sample/screens/zoom.js">'use strict';
 const ZOOM = DATA.zoom || null;
 const ZOOM_V2 = !!(ZOOM && ZOOM.network !== 'network_v1');
 const NET_LABEL = 'Synthetic 11 kV network and DTRs; load growth from TGSPDCL’s real data';
@@ -2549,21 +2760,24 @@ function zoomMap(o) {
 function LOC_SHORT_ZOOM(e) { const s = BY_ID[e.id]; return s ? locShort(s) : e.stamp; }
 
 function zoomScreen(ctx) {
+  spView(ctx);
   const Z = ZOOM, src = id => Z.sources.find(x => x.id === id), nSubs = Z.subs.length, nPos = Z.subs.filter(z => z.pick === 'position').length;
   const ehvAll = Z.sources.concat(Z.near);
   const intro = '<p class="sp-say">1 MW plants of PM-KUSUM-A and Indira Mahila Shakti connect at 11 kV to a 33/11 kV substation, and the ranking works one level up, at the EHV substations. ' +
     'This screen goes below them in one division of TGSPDCL’s Saroornagar circle, Ibrahimpatnam: the 33/11 kV substations there, the EHV substation whose 33 kV room each one draws on, and how low the load falls at midday.</p>';
-  const stand = ZOOM_V2 ? '' : '<p class="n-note sp-standin"><b>A stand-in until the next version of the network.</b> The synthetic network our team built for this circle' +
+  const standLead = '<b>A stand-in until the next version of the network.</b>', standRest = 'The synthetic network our team built for this circle' +
     ' has the division’s substations but not yet its feeders, so none is linked to the division’s DTRs. The ' + nPos + ' shown are those inside the area of the division’s DTRs, widened by ' + N.num(Z.widen_m / 1000) + ' km: our pick by position. ' +
-    'No 33/11 kV substation is linked to 132 kV Ibrahimpatnam yet; the next version links the division’s substations and adds its feeders, and this screen reads it as it is.</p>';
+    'No 33/11 kV substation is linked to 132 kV Ibrahimpatnam yet; the next version links the division’s substations and adds its feeders, and this screen reads it as it is.';
+  const stand = ZOOM_V2 ? '' : '<p class="n-note sp-standin">' + standLead + ' ' + standRest + '</p>';
 
   const legend = '<div class="sp-legend sp-zlegend"><span><i class="zk-ehv"></i>EHV substation with a 33 kV bus' + (Z.near.length ? ', 33/11 kV substations linked below it' : '') + '</span>' +
     (Z.near.length ? '<span><i class="zk-idle"></i>EHV substation with a 33 kV bus, nothing linked to it in this version of the network</span>' : '') + '<span><i class="zk-osm"></i>33/11 kV substation (OpenStreetMap point; voltage assumed)</span>' +
     '<span><i class="zk-syn"></i>33/11 kV substation, synthetic (placed where the load needs one)</span><span><i class="zk-link"></i>our nearest-substation link, drawn straight; the route follows roads</span>' +
     '<span><i class="zk-sec"></i>section of TGSPDCL (the area, not its office)</span><span><i class="zk-hull"></i>the area of the division’s DTRs (distribution transformers; synthetic points)</span>' +
     '<span><i class="zk-road"></i><i class="zk-river"></i><i class="zk-water"></i>roads, rivers and water, from OpenStreetMap: context only, not our network</span></div>';
+  const foot = '<p class="n-note sp-foot">North up. Roads, water and substation points ' + N.esc(OSM_CREDIT) + '; section points placed by our team. ' + N.esc(NET_LABEL) + '.</p>';
   const map = '<figure class="sp-mapfig">' + N.responsive(n => zoomMap({px: n ? 300 : 560, label: 'Map of the Ibrahimpatnam division: its 33/11 kV substations and the EHV substations above them'})) + '</figure>' + legend +
-    '<p class="n-note sp-foot">North up. Roads, water and substation points ' + N.esc(OSM_CREDIT) + '; section points placed by our team. ' + N.esc(NET_LABEL) + '.</p>';
+    (SP_CALM ? '' : foot);
   const roomRows = ehvAll.slice().sort((a, b) => (b.n_zoom || 0) - (a.n_zoom || 0) || (b.b33 || 0) - (a.b33 || 0)).map(e => {
     const feeds = Z.sources.indexOf(e) >= 0, plants = e.b33 != null ? Math.floor(e.b33 + 1e-9) : null;
     return '<li><div class="zr-hd"><a class="nm" href="' + N.href('plan/site/' + e.id, {size: 'p1'}) + '">' + N.esc(e.name) + '</a><b class="n-num">' + roomMW(e.b33) + '</b></div>' +
@@ -2571,9 +2785,12 @@ function zoomScreen(ctx) {
         ? 'Feeds ' + N.num(e.n_zoom) + ' of the 33/11 kV substations here' + (e.n_circle > e.n_zoom ? ', and ' + N.num(e.n_circle - e.n_zoom) + ' more elsewhere in the circle: all of them share this room' : '') + '. At most ' + N.num(plants) + ' plants of 1 MW below it, together.'
         : 'No 33/11 kV substation is linked to it in this version of the network.') + '</div></li>';
   }).join('');
-  const p1 = '<section class="n-panel c-12"><div class="hd"><h2>The division, and the EHV substations above it</h2>' + stamp('real', SHEET + '. ' + SHEET_NOTE) + stamp('syn', 'The link from each 33/11 kV substation to an EHV substation is ours: the nearest one with a 33 kV bus, by road') + '</div><div class="bd">' +
+  const title1 = 'The division, and the EHV substations above it', top = Z.sources.slice().sort((a, b) => (b.n_zoom || 0) - (a.n_zoom || 0) || (b.b33 || 0) - (a.b33 || 0))[0];
+  const find1 = top && top.n_zoom > 1 && top.b33 != null ? 'By our link, ' + N.num(top.n_zoom) + ' substations at 33/11 kV here share the 33 kV room of ' + N.esc(top.name) + ': at most ' + N.num(Math.floor(top.b33 + 1e-9)) + ' plants of 1 MW' : '';
+  const roomNote = '<p class="n-note">Room from ' + N.esc(SHEET) + ', its 33 kV row (REAL, tentative). ' + ROOM_NOTE + ' Every 1 MW plant at a 33/11 kV substation counts against the room of the EHV substation above it; the sheet gives the room, and the link that says which one is above is ours.</p>';
+  const p1 = '<section class="n-panel c-12"><div class="hd"><h2>' + (find1 ? spFind(find1, title1) : title1) + '</h2>' + stamp('real', SHEET + '. ' + SHEET_NOTE) + stamp('syn', 'The link from each 33/11 kV substation to an EHV substation is ours: the nearest one with a 33 kV bus, by road') + '</div><div class="bd">' +
     '<div class="sp-zgrid"><div>' + map + '</div><div><h3>Room on each 33 kV bus, shared by every 33/11 kV substation below it</h3><ul class="sp-zroom">' + roomRows + '</ul>' +
-    '<p class="n-note">Room from ' + N.esc(SHEET) + ', its 33 kV row (REAL, tentative). ' + ROOM_NOTE + ' Every 1 MW plant at a 33/11 kV substation counts against the room of the EHV substation above it; the sheet gives the room, and the link that says which one is above is ours.</p></div></div></div></section>';
+    (SP_CALM ? '' : roomNote) + '</div></div>' + (SP_CALM ? spFold('Details', foot + roomNote) : '') + '</div></section>';
 
   const ptrSet = new Set(Z.subs.map(z => z.ptr_n + 'x' + z.ptr_mva)), z0 = Z.subs[0];
   const ptrText = ptrSet.size === 1 && z0 && z0.ptr_n ? N.num(z0.ptr_n) + ' × ' + d1(z0.ptr_mva) + ' MVA in each' : 'as each row shows';
@@ -2586,9 +2803,11 @@ function zoomScreen(ctx) {
     {key: 'ptr', label: 'Power transformers', cls: 'r', card: 'wide', cell: z => '<span class="n-num">' + (z.ptr_n ? N.num(z.ptr_n) + ' × ' + d1(z.ptr_mva) + ' MVA' : '–') + '</span>'},
     {key: 'pick', label: 'In this zoom by', cell: z => z.pick === 'dtr' ? 'the network’s links to the division’s DTRs' : 'position (our pick)'}
   ];
+  const p2note = '<p class="n-note" style="margin-top:8px">Power transformers: ' + ptrText + ', ASSUMED by the network’s builder (about 1.9 power transformers per substation across TGSPDCL, and 12.5 MVA units named for Hyderabad in the press). The lowest midday load comes from the network’s midday-minimum case (a sunny holiday at noon): its 11 kV feeders’ load at the substation, added up. ' + REVERSE_SENTENCE + '</p>';
   const p2 = '<section class="n-panel"><div class="hd"><h2>' + N.num(nSubs) + ' substations at 33/11 kV in the division' + (ZOOM_V2 ? '' : '’s area') + '</h2>' + stamp('real', 'Points from OpenStreetMap') + stamp('syn', 'Voltage, power transformers, links and synthetic substations: ' + NET_LABEL) +
-    '<span class="sub">our team’s synthetic network of the circle, ' + (ZOOM_V2 ? 'version 2' : 'version 1') + '</span></div><div class="bd">' + stand + N.table({cols: cols, rows: Z.subs.slice().sort((a, b) => (a.source || '').localeCompare(b.source || '') || (a.route_m || 0) - (b.route_m || 0)), sortable: false}) +
-    '<p class="n-note" style="margin-top:8px">Power transformers: ' + ptrText + ', ASSUMED by the network’s builder (about 1.9 power transformers per substation across TGSPDCL, and 12.5 MVA units named for Hyderabad in the press). The lowest midday load comes from the network’s midday-minimum case (a sunny holiday at noon): its 11 kV feeders’ load at the substation, added up. ' + REVERSE_SENTENCE + '</p></div></section>';
+    '<span class="sub">our team’s synthetic network of the circle, ' + (ZOOM_V2 ? 'version 2' : 'version 1') + '</span></div><div class="bd">' +
+    (SP_CALM && stand ? '<p class="n-note sp-standin">' + standLead + '</p>' : stand) + N.table({cols: cols, rows: Z.subs.slice().sort((a, b) => (a.source || '').localeCompare(b.source || '') || (a.route_m || 0) - (b.route_m || 0)), sortable: false}) +
+    (SP_CALM ? spFold('How this was worked out', (stand ? '<p class="n-note">' + standRest + '</p>' : '') + p2note) : p2note) + '</div></section>';
 
   const T = Z.dtrs, secRows = Z.sections.slice().sort((a, b) => a.min_day_kw - b.min_day_kw);
   const scols = [
@@ -2599,26 +2818,31 @@ function zoomScreen(ctx) {
     {key: 'p', label: 'Peak load, summed', cls: 'r', card: 'wide', cell: c => '<span class="n-num">' + d1(c.peak_kw / 1000) + ' MW</span>' + notKnown(c.n_peak_unknown)}
   ];
   const low = secRows[0], anyUnknown = T.n_min_unknown || T.n_peak_unknown;
-  const p3 = '<section class="n-panel c-7"><div class="hd"><h2>How low the load falls at midday, by section</h2>' + synStamp(DTR_LABEL + '. LT only.') + '</div><div class="bd">' +
-    '<p class="n-note">Until the network carries the division’s feeders, the load is read by section: each DTR’s lowest daytime load, added up over the section. Our team’s layer takes each DTR’s figure from its area’s lowest month, at a set midday share of the DTR’s peak (ASSUMED), and counts agricultural DTRs as 0, the safe side for reverse flow. So the sum leans low, and it flags more reverse flow than there may be.' +
-    (anyUnknown ? ' A DTR whose load is not known is left out of the sum and counted under it, so that sum is lower than the section’s.' : '') + '</p>' +
-    N.table({cols: scols, rows: secRows, sortable: false}) +
-    '<p class="n-note" style="margin-top:8px">The division: ' + N.num(T.n) + ' DTRs, ' + N.num(T.n_agri) + ' of them agricultural; lowest daytime loads ' + d1(T.min_day_kw / 1000) + ' MW in all' + (T.n_min_unknown ? ' (' + dtrN(T.n_min_unknown) + ' not known)' : '') + ', peaks ' + d1(T.peak_kw / 1000) + ' MW' + (T.n_peak_unknown ? ' (' + N.num(T.n_peak_unknown) + ' not known)' : '') + '. ' +
+  const p3method = '<p class="n-note">Until the network carries the division’s feeders, the load is read by section: each DTR’s lowest daytime load, added up over the section. Our team’s layer takes each DTR’s figure from its area’s lowest month, at a set midday share of the DTR’s peak (ASSUMED), and counts agricultural DTRs as 0, the safe side for reverse flow. So the sum leans low, and it flags more reverse flow than there may be.' +
+    (anyUnknown ? ' A DTR whose load is not known is left out of the sum and counted under it, so that sum is lower than the section’s.' : '') + '</p>';
+  const p3div = '<p class="n-note" style="margin-top:8px">The division: ' + N.num(T.n) + ' DTRs, ' + N.num(T.n_agri) + ' of them agricultural; lowest daytime loads ' + d1(T.min_day_kw / 1000) + ' MW in all' + (T.n_min_unknown ? ' (' + dtrN(T.n_min_unknown) + ' not known)' : '') + ', peaks ' + d1(T.peak_kw / 1000) + ' MW' + (T.n_peak_unknown ? ' (' + N.num(T.n_peak_unknown) + ' not known)' : '') + '. ' +
     (low && lowMax(low) < 1000 ? 'In ' + N.esc(secName(low.name)) + ', the summed lowest daytime load is ' + (low.n_min_unknown
       ? d1(low.min_day_kw) + ' kW, and the ' + dtrN(low.n_min_unknown) + ' not known ' + (low.n_min_unknown === 1 ? 'adds' : 'add') + ' at most ' + d1(low.min_unknown_max_kw) + ' kW (' + (low.n_min_unknown === 1 ? 'its own peak' : 'their own peaks') + '): '
-      : N.num(Math.round(low.min_day_kw)) + ' kW, ') + 'below a single 1 MW plant. ' : '') + REVERSE_SENTENCE + '</p></div></section>';
+      : N.num(Math.round(low.min_day_kw)) + ' kW, ') + 'below a single 1 MW plant. ' : '') + REVERSE_SENTENCE + '</p>';
+  const title3 = 'How low the load falls at midday, by section';
+  const find3 = low && lowMax(low) < 1000 ? 'In ' + N.esc(secName(low.name)) + ', the summed lowest daytime load is ' + (low.n_min_unknown ? d1(low.min_day_kw) : N.num(Math.round(low.min_day_kw))) + ' kW: below a single 1 MW plant' : '';
+  const p3 = '<section class="n-panel c-7"><div class="hd"><h2>' + (find3 ? spFind(find3, title3) : title3) + '</h2>' + synStamp(DTR_LABEL + '. LT only.') +
+    calmStamp('syn', ['Each DTR’s figure: its area’s lowest month, at a set midday share of the DTR’s peak']) + '</div><div class="bd">' +
+    (SP_CALM ? '' : p3method) + N.table({cols: scols, rows: secRows, sortable: false}) + (SP_CALM ? spFold('How this was worked out', p3method + p3div) : p3div) + '</div></section>';
 
-  const p4 = '<section class="n-panel c-5"><div class="hd"><h2>Where the distribution companies’ notified list plugs in</h2>' + stamp('real', 'PM-KUSUM-A expression of interest, TGREDCO, 22 Jan 2025') + '</div><div class="bd">' +
-    '<p class="n-note">The expression of interest of 22 Jan 2025 asks for plants of 500 kW to 2 MW, within 5 km of a 33/11 kV substation, and refers to its Annexure-II: the 33/11 kV substations the distribution companies notified, each with its available capacity. The document names that list but does not include it, and we did not find it on public pages.</p>' +
+  const title4 = 'Where the distribution companies’ notified list plugs in';
+  const p4body = '<p class="n-note">The expression of interest of 22 Jan 2025 asks for plants of 500 kW to 2 MW, within 5 km of a 33/11 kV substation, and refers to its Annexure-II: the 33/11 kV substations the distribution companies notified, each with its available capacity. The document names that list but does not include it, and we did not find it on public pages.</p>' +
     '<p class="n-note" style="margin-top:8px">Loaded, the list fills the column Notified capacity: each substation’s own limit, under the shared 33 kV room above it. Its names are matched to the network’s substations the way the EHV names were matched to OpenStreetMap, with the match shown on each row. Nothing else on this screen changes.</p>' +
-    '<p class="n-note" style="margin-top:8px">No 11 kV hosting view here: what each 11 kV feeder can take is a separate, feeder-by-feeder study.</p></div></section>';
+    '<p class="n-note" style="margin-top:8px">No 11 kV hosting view here: what each 11 kV feeder can take is a separate, feeder-by-feeder study.</p>';
+  const p4 = '<section class="n-panel c-5"><div class="hd"><h2>' + title4 + '</h2>' + stamp('real', 'PM-KUSUM-A expression of interest, TGREDCO, 22 Jan 2025') + '</div><div class="bd">' +
+    (SP_CALM ? spFold('Details', p4body) : p4body) + '</div></section>';
 
-  return {title: '33/11 kV zoom', sub: '33/11 kilovolt (kV) substations of the Ibrahimpatnam division, below the EHV substations, and the 33 kV room they share',
+  return {title: '33/11 kV zoom', sub: '33/11 kilovolt (kV) substations of the Ibrahimpatnam division, below the EHV substations, and the 33 kV room they share', calm: true,
     prov: {kind: 'mix', stamps: [['real', 'REAL'], ['syn', 'ASSUMED'], ['syn', 'SYNTHETIC']], text: 'Room on the 33 kV buses REAL (TGREDCO, tentative); substation points REAL (OpenStreetMap), their voltage and the links ours (ASSUMED); loads SYNTHETIC, summed from our team’s synthetic DTRs (distribution transformers).', short: 'Room REAL · links ASSUMED · loads SYNTHETIC'},
-    body: intro + '<div class="n-grid stretch">' + p1 + p2 + p3 + p4 + '</div>'};
+    body: intro + '<div class="n-grid' + (SP_CALM ? '' : ' stretch') + '">' + p1 + p2 + p3 + p4 + '</div>'};
 }
 </script>
-<script data-src="app/main.js">'use strict';
+<script data-src="app_calm_sample/main.js">'use strict';
 const ROLES = [
   {id: 'plan', name: 'Planning engineer', sub: 'Telangana Renewable Energy Development Corporation (TGREDCO), or a distribution company\'s planning wing', icon: 'map-pinned', home: 'plan/problem',
     about: 'Every extra-high-voltage substation assessed on the same things, the viable ones ranked, a card for each.'}
@@ -2629,26 +2853,41 @@ const spellSkipped = el => !!el.closest(SPELL_SKIP) || (!!el.closest('h1') && !e
 function spellOut() {
   const roots = [document.querySelector('.n-bar'), document.querySelector('.n-prov'), document.getElementById('n-view')].filter(Boolean);
   const first = new Map([[null, []]]), later = new Map(), put = (m, k, n) => { if (!m.has(k)) m.set(k, []); m.get(k).push(n); };
+  const take = (n, card) => {
+    const el = n.parentElement;
+    if (!el || !n.nodeValue.trim()) return;
+    if (!spellSkipped(el)) put(first, card, n);
+    else if (el.closest(SPELL_LATER) && !el.closest(SPELL_NEVER)) put(later, card, n);
+  };
+  const sfBox = CALM_NOW ? document.querySelector('.sp-sf') : null, sfMarks = sfBox ? document.createTreeWalker(document.getElementById('n-view') || document.body, NodeFilter.SHOW_COMMENT) : null;
+  let sfN = 0;
+  if (sfMarks) for (let c = sfMarks.nextNode(); c; c = sfMarks.nextNode()) if (/^sp-sf:\d+$/.test(c.nodeValue)) sfN++;
+  const sfByMark = !!sfBox && sfN > 0 && sfN === sfBox.children.length;
   roots.forEach(r => {
-    const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
+    const w = document.createTreeWalker(r, sfByMark ? NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT : NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
+      if (n.nodeType === 8) {
+        const m = /^sp-sf:(\d+)$/.exec(n.nodeValue), p = m ? sfBox.children[+m[1]] : null;
+        if (p) { const card = n.parentElement ? n.parentElement.closest('.sp-pcard') : null, pw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let t = pw.nextNode(); t; t = pw.nextNode()) take(t, card); }
+        continue;
+      }
       const el = n.parentElement;
-      if (!el || !n.nodeValue.trim()) continue;
-      const card = el.closest('.sp-pcard');
-      if (!spellSkipped(el)) put(first, card, n);
-      else if (el.closest(SPELL_LATER) && !el.closest(SPELL_NEVER)) put(later, card, n);
+      if (!el || (sfByMark && el.closest('.sp-sf'))) continue;
+      take(n, el.closest('.sp-pcard'));
     }
   });
   const set = (nodes, texts) => texts.forEach((t, i) => { if (t !== nodes[i].nodeValue) nodes[i].nodeValue = t; });
   new Set([...first.keys(), ...later.keys()]).forEach(card => {
     const a = first.get(card) || [], b = later.get(card) || [], ta = spellOutTexts(a.map(n => n.nodeValue));
     set(a, ta);
-    if (b.length) set(b, spellOutTexts(b.map(n => n.nodeValue), ta));
+    if (CALM_NOW) calmMarks(a, ta.marks);
+    if (b.length) { const tb = spellOutTexts(b.map(n => n.nodeValue), ta); set(b, tb); if (CALM_NOW) calmMarks(b, tb.marks); }
   });
 }
 const NB_FIG = /(\d) (?=[A-Za-z₹%°])/g, NB_OF = /(\d\u00a0of) (?=\d)/g, NB_ID = /\b(?:TG-EHV|SYN-[A-Z]+)-\d+\b/g;
 const NB_SKIP = 'svg, script, style, textarea, input, select, option, code, pre, .n-tip, .sp-nb';
+const nbKeep = n => n.parentElement && n.parentElement.closest(NB_SKIP) ? n.nodeValue : n.nodeValue.replace(NB_FIG, '$1\u00a0').replace(NB_OF, '$1\u00a0');
 function keepUnits(root) {
   if (!root) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && !n.parentElement.closest(NB_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
@@ -2682,8 +2921,95 @@ function fitCredits() {
 }
 let fitQueued = false;
 addEventListener('resize', () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; try { fitCredits(); } catch (e) { } }); });
+let CALM_NOW = false;
+const calmSwitch = () => '<button type="button" class="sp-switch" data-act="alltext" aria-pressed="' + (SP_CALM ? 'false' : 'true') + '">Show all text</button>';
+const calmSFButton = () => '<button type="button" class="n-btn sp-sfbtn" data-act="sf" aria-expanded="false">Short forms</button>';
+const calmTerm = (term, long) => { const s = document.createElement('span'); s.className = 'sp-ab'; s.tabIndex = 0; s.textContent = term; s.setAttribute('data-tip', term + '\n' + long); return s; };
+const flexBox = el => { try { return !!el && el.nodeType === 1 && /flex|grid/.test(getComputedStyle(el).display); } catch (e) { return false; } };
+function boxTip(el, rows) {
+  const seen = new Set(), rs = rows.filter(r => !seen.has(r[0]) && seen.add(r[0]));
+  const had = el.getAttribute('data-tip'), add = rs.map(r => r[0] + '\t' + r[1]).join('\n');
+  el.setAttribute('data-tip', had ? had + '\n' + add : rs.length === 1 ? rs[0][0] + '\n' + rs[0][1] : 'Short forms\n' + add);
+  el.classList.add('sp-abbox');
+  if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|SELECT|INPUT|TEXTAREA|SUMMARY)$/.test(el.tagName)) el.tabIndex = 0;
+}
+function calmMarks(nodes, marks) {
+  (marks || []).forEach((ms, i) => {
+    const n = nodes[i];
+    if (!ms || !ms.length || !n || !n.parentNode || flexBox(n.parentNode)) return;
+    const v = nbKeep(n), f = document.createDocumentFragment();
+    let at = 0;
+    const text = (x, y) => { if (y > x) f.appendChild(document.createTextNode(v.slice(x, y))); };
+    ms.slice().sort((x, y) => x.term[0] - y.term[0]).forEach(m => {
+      if (m.term[0] < at || m.add[1] > v.length) return;
+      text(at, m.term[0]);
+      f.appendChild(calmTerm(v.slice(m.term[0], m.term[1]), m.long));
+      text(m.term[1], m.add[0]);
+      const lg = document.createElement('span'); lg.className = 'sp-long'; lg.textContent = v.slice(m.add[0], m.add[1]);
+      f.appendChild(lg);
+      at = m.add[1];
+    });
+    text(at, v.length);
+    n.parentNode.replaceChild(f, n);
+  });
+}
+const CALM_TIP_SKIP = 'svg, script, style, code, pre, textarea, input, select, option, a, button, h1 small, summary, .n-stamp, .n-tip, .sp-ab, .sp-long, .sp-nb, .sp-sf';
+function calmTerms() {
+  const roots = [document.querySelector('.n-bar'), document.querySelector('.n-prov'), document.getElementById('n-view')].filter(Boolean), nodes = [];
+  roots.forEach(r => {
+    const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.nodeValue.trim() && !n.parentElement.closest(CALM_TIP_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+    for (let n = w.nextNode(); n; n = w.nextNode()) nodes.push(n);
+  });
+  nodes.forEach(n => {
+    const v = nbKeep(n), hits = [];
+    SHORT_FORMS.forEach(sf => {
+      sf.re.lastIndex = 0;
+      let m;
+      while ((m = sf.re.exec(v))) {
+        if (v.charAt(m.index - 1) === '-' || v.charAt(m.index + m[0].length) === '-') continue;
+        hits.push([m.index, m.index + m[0].length, typeof sf.long === 'function' ? sf.long(m[0]) : sf.long]);
+      }
+      sf.re.lastIndex = 0;
+    });
+    if (!hits.length) return;
+    if (flexBox(n.parentNode)) { boxTip(n.parentNode, hits.sort((x, y) => x[0] - y[0]).map(h => [v.slice(h[0], h[1]), h[2]])); return; }
+    const f = document.createDocumentFragment();
+    let at = 0;
+    hits.sort((x, y) => x[0] - y[0] || y[1] - x[1]).forEach(h => {
+      if (h[0] < at) return;
+      if (h[0] > at) f.appendChild(document.createTextNode(v.slice(at, h[0])));
+      f.appendChild(calmTerm(v.slice(h[0], h[1]), h[2]));
+      at = h[1];
+    });
+    if (at < v.length) f.appendChild(document.createTextNode(v.slice(at)));
+    n.parentNode.replaceChild(f, n);
+  });
+  roots.forEach(r => r.querySelectorAll('a').forEach(a => {
+    if (a.closest('svg, .sp-sf, .n-tip')) return;
+    const v = a.textContent, hits = [];
+    SHORT_FORMS.forEach(sf => {
+      sf.re.lastIndex = 0;
+      let m;
+      while ((m = sf.re.exec(v))) if (v.charAt(m.index - 1) !== '-' && v.charAt(m.index + m[0].length) !== '-') hits.push([m.index, m[0], typeof sf.long === 'function' ? sf.long(m[0]) : sf.long]);
+      sf.re.lastIndex = 0;
+    });
+    if (hits.length) boxTip(a, hits.sort((x, y) => x[0] - y[0]).map(h => [h[1], h[2]]));
+  }));
+}
 const spelled = fn => ctx => {
+  SP_CALM = false; SP_TERMS = [];
   const o = fn(ctx), after = o.after;
+  CALM_NOW = !!(o.calm && SP_CALM);
+  if (o.calm) {
+    const sf = CALM_NOW && SP_TERMS.length > 0;
+    o.actions = (o.actions || '') + (sf ? calmSFButton() : '') + calmSwitch();
+    o.on = Object.assign({}, o.on, {
+      alltext: () => N.setQuery({all: SP_CALM ? '1' : ''}),
+      sf: el => { const b = document.querySelector('.sp-sf'); if (b) { b.hidden = !b.hidden; el.setAttribute('aria-expanded', String(!b.hidden)); } }});
+    if (sf) o.body = '<div class="sp-sf" hidden>' + SP_TERMS.join('') + '</div>' + o.body;
+    if (CALM_NOW && o.prov && o.prov.kind !== 'plan') o.prov = Object.assign({}, o.prov, {text: spFold('Sources', o.prov.text)}, o.prov.short ? {short: spFold('Sources', o.prov.short)} : {},
+      o.prov.stamps ? {stamps: o.prov.stamps.map(x => { const tp = bandParts(o.prov.text, x[1]); return tp.length ? [x[0], x[1], tp] : x; })} : {});
+  }
   o.after = (el, c) => {
     if (after) after(el, c);
     try {
@@ -2692,6 +3018,7 @@ const spelled = fn => ctx => {
       if (h1) h1.insertAdjacentHTML('beforebegin', '<p class="sp-namekey">' + N.esc(o.nameKey) + '</p>');
     } catch (e) { }
     try { spellOut(); } catch (e) { }
+    if (CALM_NOW) try { calmTerms(); } catch (e) { }
     try { keepUnits(document.body); } catch (e) { }
     try { fitCredits(); } catch (e) { }
   };
@@ -2733,248 +3060,6 @@ N.start({
     '<a class="by" href="' + N.href('start') + '" style="text-decoration:none"><img src="' + BUILD.logo + '" alt=""><span>NirnayAI</span></a>'
 });
 window.app = {routes: N.routes, go: N.go, roles: ROLES.map(r => r.id)};
-</script>
-<style id="simple-view-css">
-html[data-view="full"] .sv-notes, html[data-view="full"] .sv-chips { display: none; }
-.sv-notes { margin-left: auto; align-self: center; color: var(--n-text-2); }
-.sv-chips { margin-left: auto; display: flex; flex: 0 0 auto; gap: 2px; align-self: center; }
-.sv-chips.sv-row { margin-left: 0; align-self: flex-start; }
-.sv-chip { color: var(--n-text-2); height: 24px; }
-.sv-notes[aria-expanded="true"], .sv-chip[aria-expanded="true"] { color: var(--n-ink); background: var(--n-plane); }
-.sv-seg button:focus-visible, .sv-notes:focus-visible, .sv-chip:focus-visible { outline: 2px solid var(--n-focus); outline-offset: 2px; }
-@media not print {
-html[data-view="simple"] .n-panel:not([data-notes="open"]) .sv-fold { display: none; }
-html[data-view="simple"] .n-panel:not([data-notes="open"]) > .sv-bd-empty { display: none; }
-html[data-view="simple"] .n-panel.sv-empty:not([data-notes="open"]) > .hd { padding-bottom: 15px; }
-html[data-view="simple"] .n-prov.has-short .pv-l { display: none; }
-html[data-view="simple"] .n-prov.has-short .pv-s { display: inline; }
-html[data-view="simple"] .n-title small { display: none; }
-html[data-view="simple"] .n-role .who span { display: none; }
-html[data-view="simple"] .n-railfoot > div { display: none; }
-html[data-view="simple"] .n-railfoot { border-top: 0; }
-html[data-view="simple"] .n-stat.sv-has-l:not([data-open]) .s { display: none; }
-html[data-view="simple"] .sv-tile.sv-has-l:not([data-open]) > .s { display: none; }
-html[data-view="simple"] div.n-stat.sv-has-l, html[data-view="simple"] .sv-cut, html[data-view="simple"] .sv-tile { cursor: pointer; }
-html[data-view="simple"] .sv-cut:not([data-open]) .sv-rest { display: none; }
-html[data-view="simple"] .n-panel:not([data-notes="open"]) > .hd .sub.sv-long { display: none; }
-html[data-view="simple"] .n-panel:not([data-notes="open"]) .n-table td.u > span { display: none; }
-html[data-view="simple"]:not([data-sv-gloss="open"]) .sv-pfold[data-sv-kind="gloss"],
-html[data-view="simple"]:not([data-sv-pnotes="open"]) .sv-pfold[data-sv-kind="note"] { display: none; }
-}
-@media print { .sv-seg, .sv-notes, .sv-chips { display: none !important; } }
-</style>
-<script id="simple-view-js">
-(function () {
-  "use strict";
-  var root = document.documentElement, KEY = "simple-view";
-  var LONG_P = 26, LONG_LIST = 70, LONG_ITEM = 16, LONG_LABEL = 12, LONG_CELL = 6, LONG_FT = 14, LONG_S = 6, LONG_SUB = 60;
-  var LABELS = ".sh-figs .fl, .n-hero .s";
-  var TILES = ".fp-callout > div";
-  var SKIP = "table, .n-filters, .n-legend, .n-empty";
-  var INLINE = /^(SPAN|B|I|A|BR|EM|STRONG|CODE|SUP|SUB|SMALL)$/;
-  var DEFAULT = "simple";
-  function asked() {
-    var m = /[?&]view=(simple|full)(&|$)/.exec(location.search);
-    var s = null;
-    try { s = sessionStorage.getItem(KEY); } catch (e) { }
-    return (s === "simple" || s === "full") ? s : (m ? m[1] : DEFAULT);
-  }
-  var v = asked();
-  if (v !== "simple" && v !== "full") return;
-  root.setAttribute("data-view", v);
-
-  function words(e) { var t = (e.textContent || "").replace(/\s+/g, " ").trim(); return t ? t.split(" ").length : 0; }
-  function isHead(e) { return e.tagName === "H3" || e.classList.contains("k"); }
-  function folds(panel) {
-    return Array.prototype.slice.call(panel.querySelectorAll(".sv-fold")).filter(function (e) {
-      return !isHead(e) && !e.parentElement.closest(".sv-fold");
-    });
-  }
-  function label(panel, btn, n) {
-    var open = panel.getAttribute("data-notes") === "open";
-    btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Hide notes" : (n === 1 ? "1 note" : n + " notes");
-  }
-  function cutLabel(el, limit, minAt) {
-    if (el.getAttribute("data-sv") === "1") return el.classList.contains("sv-cut");
-    el.setAttribute("data-sv", "1");
-    if (words(el) <= limit) return false;
-    var nodes = Array.prototype.slice.call(el.childNodes), seen = 0, at = -1, k = -1;
-    for (var i = 0; i < nodes.length && at < 0; i++) {
-      var n = nodes[i];
-      if (n.nodeType !== 3) { seen += (n.textContent || "").length; continue; }
-      var re = /\s\(|:\s|;\s/g, m;
-      while ((m = re.exec(n.nodeValue))) { if (seen + m.index >= minAt) { at = m.index; k = i; break; } }
-      if (at < 0) seen += n.nodeValue.length;
-    }
-    if (at < 0) return false;
-    var tail = nodes[k].splitText(at), rest = [tail], e = tail.nextSibling;
-    while (e) { rest.push(e); e = e.nextSibling; }
-    rest.forEach(function (node) {
-      if (node.nodeType === 1 && node.classList.contains("n-stamp")) return;
-      var sp = document.createElement("span");
-      sp.className = "sv-rest";
-      node.parentNode.insertBefore(sp, node);
-      sp.appendChild(node);
-    });
-    el.classList.add("sv-cut");
-    return true;
-  }
-  function chip(box, kind, attr, name, hide, n) {
-    var b = box.querySelector(':scope > [data-kind="' + kind + '"]');
-    if (!n) { if (b) b.remove(); return; }
-    if (!b) {
-      b = document.createElement("button");
-      b.type = "button"; b.className = "n-btn quiet sm sv-chip"; b.setAttribute("data-kind", kind);
-      b.addEventListener("click", function () {
-        if (root.getAttribute(attr) === "open") root.removeAttribute(attr); else root.setAttribute(attr, "open");
-        paint();
-      });
-      box.appendChild(b);
-    }
-    var open = root.getAttribute(attr) === "open";
-    b.setAttribute("aria-expanded", String(open));
-    b.textContent = open ? hide : name;
-  }
-  function pageNotes() {
-    var main = document.querySelector("main"), g = 0, n = 0, first = null;
-    if (!main) return;
-    main.querySelectorAll("p").forEach(function (e) {
-      if (e.closest(".n-panel, .n-prov, " + SKIP)) return;
-      if (/notice/.test(e.className)) return;
-      var fold = e.classList.contains("n-note") || words(e) > LONG_P;
-      e.classList.toggle("sv-pfold", fold);
-      if (!fold) { e.removeAttribute("data-sv-kind"); return; }
-      var gloss = /abbr|terms|gloss/.test(e.className) || /^Short forms/.test((e.textContent || "").trim());
-      e.setAttribute("data-sv-kind", gloss ? "gloss" : "note");
-      if (gloss) g += 1; else n += 1;
-      if (!first) first = e;
-    });
-    var box = document.querySelector(".sv-chips");
-    if (!g && !n) { if (box) box.remove(); return; }
-    var band = document.querySelector(".n-prov");
-    if (!box) { box = document.createElement("div"); box.className = "sv-chips"; }
-    if (band) { if (box.parentNode !== band) { box.classList.remove("sv-row"); band.appendChild(box); } }
-    else if (box.nextElementSibling !== first) { box.classList.add("sv-row"); first.parentNode.insertBefore(box, first); }
-    chip(box, "gloss", "data-sv-gloss", "Short forms", "Hide short forms", g);
-    chip(box, "note", "data-sv-pnotes", n === 1 ? "1 note" : n + " notes", "Hide notes", n);
-  }
-  function paint() {
-    var now = root.getAttribute("data-view");
-    var bar = document.querySelector("header.n-bar");
-    if (bar && !bar.querySelector(".sv-seg")) {
-      var acts = bar.querySelector(".n-actions");
-      if (!acts) { acts = document.createElement("div"); acts.className = "n-actions"; bar.appendChild(acts); }
-      var seg = document.createElement("div");
-      seg.className = "n-seg sv-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "How much each screen shows");
-      [["simple", "Simple"], ["full", "Everything"]].forEach(function (k) {
-        var b = document.createElement("button");
-        b.type = "button"; b.setAttribute("data-view-set", k[0]); b.textContent = k[1];
-        b.addEventListener("click", function () {
-          root.setAttribute("data-view", k[0]);
-          try { sessionStorage.setItem(KEY, k[0]); } catch (e) { }
-          paint();
-        });
-        seg.appendChild(b);
-      });
-      acts.insertBefore(seg, acts.firstChild);
-    }
-    document.querySelectorAll(".sv-seg button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-view-set") === now));
-    });
-    document.querySelectorAll(".n-stat").forEach(function (s) {
-      var l = s.querySelector(":scope > .l");
-      s.classList.toggle("sv-has-l", !!(l && l.textContent.trim()) && !!s.querySelector(":scope > .s"));
-    });
-    document.querySelectorAll(LABELS).forEach(function (e) { cutLabel(e, LONG_LABEL, 18); });
-    document.querySelectorAll(TILES).forEach(function (t) {
-      if (t.getAttribute("data-sv-t") === "1") return;
-      var s = t.querySelector(":scope > .s");
-      if (!s || !t.querySelector(":scope > .l")) return;
-      t.setAttribute("data-sv-t", "1");
-      if (t.hasAttribute("data-tip")) { t.classList.add("sv-tile"); t.classList.add("sv-has-l"); }
-      else if (cutLabel(s, LONG_S, 8)) t.classList.add("sv-tile");
-    });
-    document.querySelectorAll(".n-panel").forEach(function (p) {
-      var hd = p.querySelector(":scope > .hd");
-      if (!hd) return;
-      hd.querySelectorAll(":scope > .sub").forEach(function (s) { s.classList.toggle("sv-long", s.textContent.trim().length > LONG_SUB); });
-      p.querySelectorAll("p, ul, ol").forEach(function (e) {
-        if (hd.contains(e) || e.closest(SKIP)) return;
-        var list = e.tagName !== "P";
-        if (!list && e.closest("ul, ol")) return;
-        var fold = list ? (words(e) > LONG_LIST && words(e) / Math.max(1, e.querySelectorAll("li").length) > LONG_ITEM) : (e.classList.contains("n-note") || words(e) > LONG_P);
-        e.classList.toggle("sv-fold", fold);
-      });
-      p.querySelectorAll(":scope > .ft").forEach(function (e) {
-        var blocks = Array.prototype.some.call(e.children, function (c) { return !INLINE.test(c.tagName); });
-        e.classList.toggle("sv-fold", !blocks && words(e) > LONG_FT);
-      });
-      var cols = {};
-      Array.prototype.forEach.call(p.querySelectorAll("table"), function (tb, ti) {
-        Array.prototype.forEach.call(tb.querySelectorAll("td .n-note"), function (e) {
-          var td = e.closest("td"), key = ti + ":" + (td ? td.cellIndex : -1);
-          (cols[key] = cols[key] || []).push(e);
-        });
-      });
-      Object.keys(cols).forEach(function (key) {
-        var sum = 0;
-        cols[key].forEach(function (e) { sum += words(e); });
-        var fold = sum / cols[key].length > LONG_CELL;
-        cols[key].forEach(function (e) { e.classList.toggle("sv-fold", fold); });
-      });
-      p.querySelectorAll("h3, .k").forEach(function (h) {
-        if (hd.contains(h)) return;
-        var e = h.nextElementSibling, n = 0;
-        while (e && e.classList.contains("sv-fold") && !isHead(e)) { n += 1; e = e.nextElementSibling; }
-        h.classList.toggle("sv-fold", n > 0 && (!e || isHead(e)));
-      });
-      p.querySelectorAll(":scope > .bd, :scope > .ft").forEach(function (bd) {
-        var kids = Array.prototype.slice.call(bd.children);
-        bd.classList.toggle("sv-bd-empty", !bd.classList.contains("sv-fold") && kids.length > 0 && kids.every(function (e) { return e.classList.contains("sv-fold"); }));
-      });
-      var rest = Array.prototype.slice.call(p.children).filter(function (e) { return e !== hd; });
-      p.classList.toggle("sv-empty", rest.length > 0 && rest.every(function (e) {
-        return e.classList.contains("sv-fold") || e.classList.contains("sv-bd-empty");
-      }));
-      var n = folds(p).length;
-      var btn = hd.querySelector(":scope > .sv-notes");
-      if (!n) { if (btn) btn.remove(); return; }
-      if (!btn) {
-        btn = document.createElement("button");
-        btn.type = "button"; btn.className = "n-btn quiet sm sv-notes";
-        btn.addEventListener("click", function () {
-          p.setAttribute("data-notes", p.getAttribute("data-notes") === "open" ? "shut" : "open");
-          label(p, btn, folds(p).length);
-        });
-        hd.appendChild(btn);
-      }
-      label(p, btn, n);
-    });
-    pageNotes();
-  }
-  document.addEventListener("click", function (ev) {
-    if (root.getAttribute("data-view") !== "simple" || !ev.target.closest) return;
-    if (ev.target.closest("a, button, input, select, label")) return;
-    var t = ev.target.closest(".sv-tile") || ev.target.closest(".sv-cut, div.n-stat.sv-has-l");
-    if (!t) return;
-    var open = !t.hasAttribute("data-open");
-    [t].concat(Array.prototype.slice.call(t.querySelectorAll(".sv-cut"))).forEach(function (e) {
-      if (open) e.setAttribute("data-open", ""); else e.removeAttribute("data-open");
-    });
-  });
-  var queued = false;
-  var mo = new MutationObserver(function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () {
-      mo.disconnect();
-      try { paint(); } finally { mo.observe(document.body, { childList: true, subtree: true }); queued = false; }
-    });
-  });
-  function start() { paint(); mo.observe(document.body, { childList: true, subtree: true }); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-})();
 </script>
 </body>
 </html>
